@@ -109,6 +109,7 @@ function salonRenderPanel() {
   }
 }
 function selectTool(id, quiet) {
+  if (typeof endStroke === 'function') endStroke();
   salonTool.tool = id;
   const info = TOOLS[id];
   salonTool.color = info.colors ? (toolColor[id] || info.colors[0]) : null;
@@ -153,6 +154,8 @@ function fxSparkle(x, y, c) { for (let i = 0; i < 6; i++) pt(x, y, svgp(`<path d
 
 /* ---------- salon sounds ---------- */
 let NOISE = null;
+const LOOPS = new Set();
+function stopLoops() { [...LOOPS].forEach(l => l.stop()); LOOPS.clear(); dollSvg.classList.remove('drying'); }
 function noiseSrc() {
   const a = ac(); if (!a) return null;
   if (!NOISE) { NOISE = a.createBuffer(1, a.sampleRate, a.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
@@ -167,9 +170,10 @@ function noise(kind, dur) {
   s.connect(f); f.connect(g); g.connect(MASTER); s.start(t);
   let hum = null;
   if (kind === 'dryer') { hum = a.createOscillator(); const hg = a.createGain(); hum.type = 'triangle'; hum.frequency.value = 150; hg.gain.value = .025; hum.connect(hg); hg.connect(MASTER); hum.start(t); }
-  const stop = () => { const n = a.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(.0001, n, .04); s.stop(n + .3); if (hum) hum.stop(n + .05); };
-  if (dur) setTimeout(stop, dur * 1000);
-  return { stop };
+  let done = false;
+  const h = { stop() { if (done) return; done = true; LOOPS.delete(h); const n = a.currentTime; try { g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(.0001, n, .04); s.stop(n + .3); if (hum) hum.stop(n + .05); } catch (e) { } } };
+  if (dur) setTimeout(() => h.stop(), dur * 1000); else LOOPS.add(h);
+  return h;
 }
 const sfx2 = {
   snip() { tone(2600, .025, { type: 'square', vol: .05 }); tone(2000, .03, { type: 'square', when: .06, vol: .05 }); },
@@ -185,7 +189,7 @@ const inEll = (p, cx, cy, rx, ry) => ((p.x - cx) / rx) ** 2 + ((p.y - cy) / ry) 
 const onHead = p => inEll(p, 200, 175, 140, 132) || (p.y > 200 && p.y < 470 && Math.abs(p.x - 200) < 140);
 const onFace = p => inEll(p, 200, 210, 98, 86);
 const MK = () => state.mk;
-let stroke = null, loopSnd = null;
+let stroke = null;
 function clientToDoll(x, y) { const q = dollSvg.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(dollSvg.getScreenCTM().inverse()); }
 function changed() { if (stroke && !stroke.pushed) { undoStack.push(stroke.before); if (undoStack.length > 40) undoStack.shift(); stroke.pushed = true; } }
 function renderFace() { L.head.innerHTML = drawHead(state.mk); }
@@ -256,20 +260,27 @@ function applyAt(p, first, sx, sy) {
 stage.addEventListener('pointerdown', e => {
   if (MODE !== 'salon' || document.body.classList.contains('show') || !salonTool.tool) return;
   if (e.target.closest('.btn, #logo')) return;
-  stroke = { before: JSON.stringify(state), pushed: false, last: null, dist: 0 };
+  if (stroke) return; // a second finger doesn't start a second tool
+  stopLoops();
+  stroke = { id: e.pointerId, before: JSON.stringify(state), pushed: false, last: null, dist: 0 };
   try { stage.setPointerCapture(e.pointerId); } catch (err) { }
   cursorEl.innerHTML = `<svg viewBox="-6 -6 112 112">${TI[salonTool.tool](salonTool.color)}</svg>`;
   cursorEl.classList.add('on');
-  if (salonTool.tool === 'shower' || salonTool.tool === 'dryer') { loopSnd = noise(salonTool.tool); if (salonTool.tool === 'dryer') dollSvg.classList.add('drying'); }
+  if (salonTool.tool === 'shower' || salonTool.tool === 'dryer') { noise(salonTool.tool); if (salonTool.tool === 'dryer') dollSvg.classList.add('drying'); }
   handle(e, true);
 });
-stage.addEventListener('pointermove', e => { if (stroke) handle(e, false); });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => stage.addEventListener(ev, () => {
+stage.addEventListener('pointermove', e => { if (stroke && e.pointerId === stroke.id) handle(e, false); });
+function endStroke() {
+  stopLoops(); cursorEl.classList.remove('on');
   if (!stroke) return;
-  stroke = null; cursorEl.classList.remove('on'); dollSvg.classList.remove('drying');
-  if (loopSnd) { loopSnd.stop(); loopSnd = null; }
-  save();
-}));
+  stroke = null; save();
+}
+// any finger lifting anywhere (or the app losing focus) ends the stroke and silences the tools
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => { if (!stroke || e.pointerId === stroke.id) endStroke(); }, true));
+stage.addEventListener('lostpointercapture', e => { if (stroke && e.pointerId === stroke.id) endStroke(); });
+['blur', 'pagehide'].forEach(ev => addEventListener(ev, endStroke));
+document.addEventListener('visibilitychange', () => { if (document.hidden) endStroke(); });
+setInterval(() => { if (LOOPS.size && !stroke) stopLoops(); }, 400); // safety net
 function handle(e, first) {
   const r = stage.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
   cursorEl.style.left = sx + 'px'; cursorEl.style.top = sy + 'px';
@@ -328,7 +339,7 @@ function setView(kind, instant) {
 
 /* ---------- modes ---------- */
 function setMode(m) {
-  endShow(); hideHint(); cursorEl.classList.remove('on');
+  endShow(); hideHint(); endStroke();
   MODE = m; document.body.dataset.mode = m;
   if (m === 'home') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; paintSalonWindow(); return; }
   if (m === 'dress') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; setView('dress'); renderAll(); return; }
