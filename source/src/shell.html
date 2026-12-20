@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Luna Dress Up">
+<meta name="apple-mobile-web-app-title" content="Luna's Boutique">
 <meta name="theme-color" content="#ffe3f1">
-<title>Luna's Dress Up</title>
-<meta name="claude:search" content="A tap-to-dress chibi doll game for young children, made for a tablet. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
+<title>Luna's Boutique</title>
+<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room and a hair and makeup salon. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
 <style>
 /*CSS*/
 </style>
@@ -28,16 +28,19 @@
       <g id="dollRoot"><g id="dollBreath">
         <g id="L-back"></g><g id="L-hairBack"></g><g id="L-body"></g><g id="L-undies"></g>
         <g id="L-shoes"></g><g id="L-bottom"></g><g id="L-top"></g><g id="L-dress"></g>
-        <g id="L-jacket"></g><g id="L-neck"></g><g id="L-head"></g><g id="L-hairFront"></g>
+        <g id="L-jacket"></g><g id="L-neck"></g><g id="L-cape"></g><g id="L-head"></g><g id="L-hairFront"></g><g id="L-salon"></g>
         <g id="L-glasses"></g><g id="L-hat"></g><g id="L-hand"></g>
       </g></g>
       <g id="L-pet"></g>
     </svg>
     <button id="logo" aria-label="Luna"></button>
+    <div id="hint"></div><div id="ghost"></div><div id="cursor"></div>
     <div id="fx"></div>
     <div id="stageFrame"></div>
+    <button class="btn" id="bHome" aria-label="Home"></button>
     <button class="btn" id="bUndo" aria-label="Undo"></button>
     <button class="btn" id="bDice" aria-label="Surprise outfit"></button>
+    <button class="btn" id="bTrash" aria-label="Start fresh"></button>
     <button class="btn" id="bShow" aria-label="Show off"></button>
     <button class="btn" id="bSound" aria-label="Sound on or off"></button>
   </div>
@@ -45,6 +48,16 @@
     <div id="tabs"></div>
     <div id="panel"><div id="swatches"></div><div id="grid"></div></div>
   </div>
+</div>
+<div id="landing">
+  <svg id="awning" viewBox="0 0 1000 110" preserveAspectRatio="none"></svg>
+  <button id="sign" aria-label="Luna's Boutique"></button>
+  <button id="hero" aria-label="Luna"></button>
+  <div id="doors">
+    <button class="door" id="goDress" aria-label="Dress Up"><div class="win"><svg viewBox="40 24 320 560" preserveAspectRatio="xMidYMax meet"><use href="#dollRoot"/><use href="#L-pet"/></svg></div><span class="lbl"></span></button>
+    <button class="door" id="goSalon" aria-label="Salon"><div class="win"><svg id="salonWin" viewBox="40 40 320 330" preserveAspectRatio="xMidYMid meet"></svg></div><span class="lbl"></span></button>
+  </div>
+  <div id="lfx"></div>
 </div>
 <script>
 /*ART*/
@@ -54,6 +67,9 @@
 </script>
 <script>
 /*APP*/
+</script>
+<script>
+/*BOUTIQUE*/
 </script>
 </body>
 </html>

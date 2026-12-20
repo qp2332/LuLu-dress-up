@@ -40,12 +40,14 @@ const DEFAULT = {
   skin: 'skin-1', eye: 'eye-0', hair: 'hair-braid', hairColor: '#A66CFF',
   top: 't-star', bottom: 'b-pleat', dress: null, jacket: null, shoes: 's-sneak', hat: null,
   glasses: null, neck: null, back: null, hand: null, pet: null, bg: 'bg-studio',
-  colors: {}, active: {}, tab: 'tops', sound: true,
+  colors: {}, active: {}, tab: 'tops', sound: true, salonTab: 'wash',
+  mk: { shadow: { c: '#C9A8FF', a: 0 }, lips: { c: '#FF6FA5', a: 0 }, blush: { c: '#FF8FB1', a: 0 }, lashes: 0, glitter: 0, freckles: 0, whiskers: 0, stickers: [], streak: null },
 };
+let MODE = 'home';
 const KEY = 'chibi-dressup-v1';
 let state = load();
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.skin) return Object.assign({}, DEFAULT, s); } catch (e) { }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.skin) { const m = Object.assign(JSON.parse(JSON.stringify(DEFAULT)), s); m.mk = Object.assign(JSON.parse(JSON.stringify(DEFAULT.mk)), s.mk || {}); return m; } } catch (e) { }
   return JSON.parse(JSON.stringify(DEFAULT));
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
@@ -62,7 +64,7 @@ const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.cla
 const dollSvg = $('#doll'), bgSvg = $('#bg'), stage = $('#stage'), fx = $('#fx');
 const dollRoot = $('#dollRoot'), petLayer = $('#L-pet');
 const tabsEl = $('#tabs'), gridEl = $('#grid'), swEl = $('#swatches'), wardrobe = $('#wardrobe'), panel = $('#panel');
-const L = {}; ['back', 'hairBack', 'body', 'undies', 'shoes', 'bottom', 'top', 'dress', 'jacket', 'neck', 'head', 'hairFront', 'glasses', 'hat', 'hand'].forEach(n => L[n] = $('#L-' + n));
+const L = {}; ['back', 'hairBack', 'body', 'undies', 'shoes', 'bottom', 'top', 'dress', 'jacket', 'neck', 'cape', 'head', 'hairFront', 'salon', 'glasses', 'hat', 'hand'].forEach(n => L[n] = $('#L-' + n));
 
 /* ---------- rendering ---------- */
 function setVars() {
@@ -85,12 +87,14 @@ function renderDoll() {
   L.dress.innerHTML = drawItem(state.dress);
   L.jacket.innerHTML = drawItem(state.jacket);
   L.neck.innerHTML = drawItem(state.neck);
-  L.hairFront.innerHTML = hairFront(style, uid());
+  L.hairFront.innerHTML = hairFront(style, uid(), state.mk && state.mk.streak);
+  L.head.innerHTML = drawHead(state.mk);
   L.glasses.innerHTML = drawItem(state.glasses);
   L.hat.innerHTML = drawItem(state.hat);
   L.hand.innerHTML = drawItem(state.hand);
   petLayer.innerHTML = drawItem(state.pet);
-  if (curBg !== state.bg) { curBg = state.bg; bgSvg.innerHTML = SCENES[byId[state.bg].scene](uid()); }
+  const bgKey = MODE === 'salon' ? 'salonroom' : byId[state.bg].scene;
+  if (curBg !== bgKey) { curBg = bgKey; bgSvg.innerHTML = SCENES[bgKey](uid()); }
 }
 function faceThumb(v) {
   return `<circle cx="50" cy="50" r="40" fill="${v}" ${ST}/>` + E(30, 60, 8, 4.5, '#ff8fb1', 0, 'opacity=".55"') + E(70, 60, 8, 4.5, '#ff8fb1', 0, 'opacity=".55"')
@@ -194,7 +198,7 @@ function renderSwatches() {
     swEl.append(b);
   }
 }
-function renderAll() { renderDoll(); renderTabs(); renderGrid(); }
+function renderAll() { renderDoll(); if (MODE === 'salon' && typeof salonRender === 'function') salonRender(); else { renderTabs(); renderGrid(); } }
 
 /* ---------- interactions ---------- */
 let lastTap = { id: null, t: 0 };
@@ -256,6 +260,19 @@ function surprise(btn) {
   if (Math.random() < .6) setTimeout(() => say(pick(['Surprise!', `Surprise, ${NAME}!`]), true), 350);
 }
 
+function trashReset(btn) {
+  pushUndo();
+  Object.assign(state, { top: 't-basic', bottom: 'b-basic', dress: null, jacket: null, shoes: null, hat: null, glasses: null, neck: null, back: null, hand: null, pet: null });
+  delete state.colors['t-basic']; delete state.colors['b-basic'];
+  state.active.tops = 't-basic'; state.active.bottoms = 'b-basic';
+  renderAll(); save();
+  btn.classList.remove('wiggle'); void btn.offsetWidth; btn.classList.add('wiggle');
+  tone(500, .25, { to: 120, vol: .16 }); tone(900, .1, { type: 'triangle', when: .2, to: 1400, vol: .08 });
+  [[200, 330], [200, 420], [200, 520], [150, 360], [250, 360]].forEach((p, i) => setTimeout(() => burstAt(p, 7), i * 50));
+  boing();
+  if (Math.random() < .5) say(pick(['All clean!', 'Fresh and new!', 'Ready for a new outfit!']), true);
+}
+
 /* ---------- doll life ---------- */
 function retrigger(el, cls) { el.classList.remove(cls); void el.getBBox(); el.classList.add(cls); }
 function boing() { if (!document.body.classList.contains('show')) retrigger(dollRoot, 'boing'); }
@@ -272,6 +289,7 @@ function happy(ms) { dollSvg.classList.add('happy'); clearTimeout(happyT); happy
 })();
 dollRoot.addEventListener('pointerdown', e => {
   if (document.body.classList.contains('show')) return;
+  if (MODE === 'salon' && typeof salonTool !== 'undefined' && salonTool.tool) return;
   happy(1300); jump(); sfx.giggle();
   const r = stage.getBoundingClientRect();
   heartsAt(e.clientX - r.left, e.clientY - r.top);
@@ -419,8 +437,9 @@ logo.addEventListener('click', e => {
 });
 
 /* ---------- buttons ---------- */
-const bUndo = $('#bUndo'), bDice = $('#bDice'), bShow = $('#bShow'), bSound = $('#bSound');
-bUndo.innerHTML = ICONS.undo; bDice.innerHTML = ICONS.dice; bShow.innerHTML = ICONS.star;
+const bUndo = $('#bUndo'), bDice = $('#bDice'), bShow = $('#bShow'), bSound = $('#bSound'), bTrash = $('#bTrash'), bHome = $('#bHome');
+bUndo.innerHTML = ICONS.undo; bDice.innerHTML = ICONS.dice; bShow.innerHTML = ICONS.star; bTrash.innerHTML = ICONS.trash; bHome.innerHTML = ICONS.home;
+bTrash.addEventListener('click', () => (MODE === 'salon' && typeof salonTrash === 'function') ? salonTrash(bTrash) : trashReset(bTrash));
 function paintSound() { bSound.innerHTML = state.sound ? ICONS.soundOn : ICONS.soundOff; bSound.style.background = state.sound ? '#8fd3ff' : '#c9c3d6'; }
 bUndo.addEventListener('click', () => undo(bUndo));
 bDice.addEventListener('click', () => surprise(bDice));
@@ -428,7 +447,7 @@ bShow.addEventListener('click', e => { e.stopPropagation(); showOff(); });
 bSound.addEventListener('click', () => { state.sound = !state.sound; if (!state.sound) { music.stop(); try { speechSynthesis.cancel(); } catch (e) { } } paintSound(); save(); tone(880, .1, { type: 'triangle', vol: .1 }); });
 
 /* ---------- iPad niceties ---------- */
-document.addEventListener('pointerdown', () => { ac(); greet(); }, { once: true });
+document.addEventListener('pointerdown', () => ac(), { once: true });
 ['gesturestart', 'gesturechange', 'dblclick'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
 document.addEventListener('touchmove', e => { if (!e.target.closest('#grid, #tabs, #swatches')) e.preventDefault(); }, { passive: false });
 document.addEventListener('contextmenu', e => e.preventDefault());
@@ -438,7 +457,6 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => { voice
 /* ---------- go ---------- */
 L.body.innerHTML = drawBody();
 L.undies.innerHTML = drawUndies();
-L.head.innerHTML = drawHead();
 paintSound();
 renderAll();
 try {

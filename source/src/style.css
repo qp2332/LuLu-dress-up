@@ -75,8 +75,10 @@ svg { display: block; }
   transition: transform .15s ease, opacity .3s;
 }
 .btn svg { width: 100%; height: 100%; }
-#bUndo { top: 16px; left: 16px; background: #ffb24d; }
-#bDice { top: 16px; left: 100px; background: #ff7eb6; }
+#bHome { top: 16px; left: 16px; background: #a66cff; }
+#bUndo { top: 100px; left: 16px; background: #ffb24d; }
+#bDice { top: 184px; left: 16px; background: #ff7eb6; }
+#bTrash { top: 268px; left: 16px; background: #7e8fc4; }
 #bShow { top: 16px; right: 16px; background: #ffc93d; }
 #bSound { top: 100px; right: 22px; width: 58px; height: 58px; padding: 10px; background: #8fd3ff; }
 .wiggle { animation: wiggle .4s; }
@@ -151,7 +153,87 @@ body.show #wardrobe { margin-left: 0; margin-right: 0; }
   #grid { padding: 10px 14px 40px; }
   .tab { width: 62px; height: 62px; border-radius: 20px; }
   #grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; }
-  .btn { width: 58px; height: 58px; top: 12px; } #bUndo { left: 12px; } #bDice { top: 80px; left: 12px; } #bShow { right: 12px; } #bSound { top: 80px; right: 16px; width: 50px; height: 50px; }
+  .btn { width: 56px; height: 56px; padding: 10px; } #bHome { top: 10px; left: 10px; } #bUndo { top: 72px; left: 10px; } #bDice { top: 134px; left: 10px; } #bTrash { top: 196px; left: 10px; } #bShow { top: 10px; right: 10px; } #bSound { top: 72px; right: 14px; width: 48px; height: 48px; }
   #logo { width: min(170px, 40%); top: 10px; }
   #doll { top: 15%; height: 84%; }
+}
+
+/* ---------- modes ---------- */
+body[data-mode=salon] #bDice { display: none; }
+body[data-mode=salon] #bTrash { top: 184px; }
+body[data-mode=salon] #L-hat, body[data-mode=salon] #L-glasses, body[data-mode=salon] #L-hand, body[data-mode=salon] #L-back, body[data-mode=salon] #L-pet { display: none; }
+body[data-mode=salon] #stage { touch-action: none; }
+body:not([data-mode=salon]) #hint, body:not([data-mode=salon]) #ghost, body:not([data-mode=salon]) #cursor { display: none; }
+.drying #L-hairFront, .drying #L-hairBack { transform-origin: 200px 110px; animation: hairwig .14s ease-in-out infinite alternate; }
+@keyframes hairwig { from { transform: rotate(-1.4deg) } to { transform: rotate(1.4deg) skewX(1.5deg) } }
+
+/* ---------- salon overlays ---------- */
+#hint { position: absolute; z-index: 5; pointer-events: none; border-radius: 50%; border: 4px dashed #fff; box-shadow: 0 0 0 5px rgba(255, 111, 181, .35), inset 0 0 0 5px rgba(255, 111, 181, .25); opacity: 0; transition: opacity .3s; animation: hintpulse 1.1s ease-in-out infinite; }
+#hint.on { opacity: 1; }
+@keyframes hintpulse { 50% { transform: scale(1.07); } }
+#ghost { position: absolute; z-index: 6; width: 78px; height: 78px; pointer-events: none; opacity: 0; transition: opacity .3s; filter: drop-shadow(0 5px 0 rgba(60, 30, 90, .18)); animation: ghostbob .9s ease-in-out infinite alternate; }
+#ghost.on { opacity: 1; }
+@keyframes ghostbob { to { transform: translate(-12px, 12px) rotate(-12deg); } }
+#ghost svg, #cursor svg { width: 100%; height: 100%; overflow: visible; }
+#cursor { position: absolute; z-index: 7; width: 92px; height: 92px; margin: -104px 0 0 -26px; pointer-events: none; display: none; filter: drop-shadow(0 6px 0 rgba(60, 30, 90, .2)); }
+#cursor.on { display: block; }
+.pt { position: absolute; z-index: 6; pointer-events: none; margin: -11px 0 0 -11px; animation: ptmove linear forwards; }
+@keyframes ptmove { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.item.tool { padding: 12px; }
+.sep { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #fff; opacity: .9; margin: 2px 0; }
+
+/* ---------- landing ---------- */
+#landing {
+  position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  background: repeating-linear-gradient(90deg, #ffe6f2 0 44px, #ffd9ec 44px 88px);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  transition: opacity .4s ease, transform .4s ease;
+}
+body:not([data-mode=home]) #landing { opacity: 0; pointer-events: none; transform: scale(1.06); }
+#landing::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12vh; background: #ecdcf7; border-top: 6px solid #fff; z-index: 0; }
+#awning { flex: 0 0 auto; width: 100%; height: min(13vh, 110px); margin-top: env(safe-area-inset-top); filter: drop-shadow(0 6px 0 rgba(200, 80, 150, .22)); position: relative; z-index: 1; }
+#sign { position: relative; z-index: 1; flex: 0 0 auto; width: min(84vw, 600px); margin-top: 1vh; animation: signbob 3.4s ease-in-out infinite; }
+#hero { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; width: 100%; display: flex; justify-content: center; padding: 1vh 0 0; }
+#hero svg { height: 100%; width: auto; max-width: 92vw; overflow: visible; }
+#lunaChar { transform-origin: 200px 560px; animation: lunasway 3.2s ease-in-out infinite; }
+#lunaChar.hop { animation: jump .6s ease; }
+@keyframes lunasway { 25% { transform: rotate(-2deg); } 75% { transform: rotate(2deg); } }
+.hsp { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+.hsp:nth-child(2n) { animation-delay: -1.3s; }
+#sign svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 0 rgba(150, 100, 200, .22)); }
+@keyframes signbob { 50% { transform: translateY(-6px) rotate(-.8deg); } }
+#doors { position: relative; z-index: 1; flex: 0 0 auto; height: clamp(170px, 28vh, 300px); width: 100%; display: flex; align-items: stretch; justify-content: center; gap: 4vw; padding: 1.5vh 5vw 3.5vh; box-sizing: content-box; }
+.door {
+  flex: 0 1 min(40vw, 310px); height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 6px solid #fff; border-radius: 34px 34px 24px 24px;
+  box-shadow: 0 10px 0 rgba(150, 100, 200, .25); animation: doorbob 3s ease-in-out infinite;
+}
+#goSalon { animation-delay: -1.5s; }
+@keyframes doorbob { 50% { transform: translateY(-8px); } }
+.door:active { transform: scale(.95); }
+.door.pop { animation: pop .38s ease; }
+.door .win { flex: 1; min-height: 0; border-radius: 28px 28px 0 0; overflow: hidden; }
+#goDress .win { background: linear-gradient(#dff4ff, #fde4f3); }
+#goSalon .win { background: #f6e6ff; }
+.door .win svg { width: 100%; height: 100%; }
+.lbl {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 6px 10px;
+  font-size: clamp(20px, 3.4vw, 34px); font-weight: 900; color: #fff; letter-spacing: .5px; text-shadow: 0 3px 0 rgba(0, 0, 0, .14);
+  background: var(--dc); border-radius: 0 0 22px 22px;
+}
+.lbl svg { width: 1.25em; height: 1.25em; overflow: visible; }
+#goDress { --dc: #ff7eb6; } #goSalon { --dc: #a66cff; }
+#lfx { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.tw { position: absolute; width: 22px; height: 22px; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { transform: scale(.4) rotate(90deg); opacity: .4; } }
+@media (max-width: 600px) {
+  .door { flex-basis: 43vw; }
+  .lbl { font-size: 20px; gap: 6px; }
+}
+
+
+@media (max-width: 600px) and (orientation: portrait) { body[data-mode=salon] #bTrash { top: 134px; } }
+@media (orientation: landscape) {
+  #sign { width: min(70vw, 500px); }
+  #doors { height: clamp(160px, 26vh, 260px); }
 }

@@ -9,6 +9,7 @@ html = html.replace("/*CSS*/", (src / "style.css").read_text())
 html = html.replace("/*ART*/", (src / "art.js").read_text())
 html = html.replace("/*ART2*/", (src / "art2.js").read_text())
 html = html.replace("/*APP*/", (src / "app.js").read_text())
+html = html.replace("/*BOUTIQUE*/", (src / "boutique.js").read_text())
 out = root / "dist" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html)

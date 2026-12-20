@@ -1,6 +1,10 @@
-# LuLu Dress Up
+# Luna's Boutique (LuLu Dress Up)
 
-A tap-to-dress chibi doll game for a tablet. Pick a skin tone, eyes and hair, then mix tops, jackets, bottoms, dresses, shoes, hats, accessories, pets and backgrounds. Recolor anything with the color dots. The dice makes a surprise outfit, the arrow undoes, and the star starts a dance with confetti and music.
+A chibi doll boutique for a tablet: a storefront landing screen, a Dress Up room and a hair & makeup Salon.
+
+Dress Up: Pick a skin tone, eyes and hair, then mix tops, jackets, bottoms, dresses, shoes, hats, accessories, pets and backgrounds. Recolor anything with the color dots. The dice makes a surprise outfit, the trash can resets to a plain white outfit, the arrow undoes, and the star starts a dance with confetti and music.
+
+Salon: pick a tool, then touch or rub the doll — shampoo, rinse and blow-dry; snip, grow, curl and straighten; hair dye and streaks; lipstick, eyeshadow, blush, lashes and glitter; face-paint stickers. The trash can wipes all salon effects.
 
 - No ads, no links out, nothing loaded from other sites: every picture is drawn by code in `index.html`, and every sound is made in the browser.
 - Installable: open the site in Safari on the iPad, then Share → Add to Home Screen. It opens full screen and works offline after the first visit.

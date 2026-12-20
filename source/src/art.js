@@ -97,14 +97,35 @@ function eye(cx, cy, out, ir = 'url(#irisG)', pu = 'var(--eyeD)', gl = 'var(--ey
   const happy = Ln(`M${cx - 19} ${cy + 8} Q${cx} ${cy - 15} ${cx + 19} ${cy + 8}`, OL, 5.5);
   return `<g class="eo">${open}</g><g class="ec">${closed}</g><g class="eh">${happy}</g>`;
 }
-function drawHead() {
+const LIPS = 'M187 248 Q193 242 200 246 Q207 242 213 248 Q207 259 200 259 Q193 259 187 248 Z';
+function sticker(st) {
+  const { t, x, y, c } = st, W = `stroke="#fff" stroke-width="2" stroke-linejoin="round"`;
+  if (t === 'heart') return `<path d="${heart(x, y, 9)}" fill="${c}" ${W}/>`;
+  if (t === 'star') return `<path d="${star(x, y, 11, 5)}" fill="${c}" ${W}/>`;
+  if (t === 'flower') return flower(x, y, 5, c, '#ffd84d', 0);
+  if (t === 'rainbow') return ['#ff6b6b', '#ffd84d', '#5bc0f8'].map((col, i) => Ln(`M${x - 13 + i * 3.5} ${y + 5} A ${13 - i * 3.5} ${13 - i * 3.5} 0 0 1 ${x + 13 - i * 3.5} ${y + 5}`, col, 3)).join('');
+  if (t === 'butterfly') return E(x - 6, y - 4, 7, 6, c, 0) + E(x + 6, y - 4, 7, 6, c, 0) + E(x - 5, y + 5, 5, 4, c, 0) + E(x + 5, y + 5, 5, 4, c, 0) + E(x, y, 1.8, 7, OL, 0);
+  return '';
+}
+function drawHead(mk) {
+  mk = mk || {};
   const ear = E(106, 204, 12, 16, SK) + Ln('M108 197 Q100 205 107 212', SKD, 3);
-  return SYM(ear) + E(200, 188, 95, 88, SK)
-    + E(141, 241, 15, 8, '#ff8fb1', 0, 'opacity=".55"') + E(259, 241, 15, 8, '#ff8fb1', 0, 'opacity=".55"')
-    + eye(160, 208, -1) + eye(240, 208, 1)
-    + Ln('M197.5 233 Q200 236 202.5 233', SKD, 2.5)
-    + `<g class="mn">${Ln('M190 248 Q200 257 210 248', '#9b3b55', 3.2)}</g>`
-    + `<g class="mh">${P('M186 246 Q200 268 214 246 Q200 251 186 246 Z', '#d9456b')}${F('M193 257 Q200 264 207 257 Q200 253 193 257 Z', '#ff9db3')}</g>`;
+  const bl = mk.blush && mk.blush.a > 0 ? mk.blush : null;
+  const bc = bl ? bl.c : '#ff8fb1', bo = bl ? .55 + .4 * bl.a : .55, brx = bl ? 15 + 6 * bl.a : 15, bry = bl ? 8 + 3 * bl.a : 8;
+  let s = SYM(ear) + E(200, 188, 95, 88, SK)
+    + E(141, 241, brx, bry, bc, 0, `opacity="${bo.toFixed(2)}"`) + E(259, 241, brx, bry, bc, 0, `opacity="${bo.toFixed(2)}"`);
+  if (mk.freckles) s += SYM([[132, 230], [142, 226], [150, 232], [138, 236], [148, 240]].map(([x, y]) => C(x, y, 2.2, '#b0704a', 0, 'opacity=".55"')).join(''));
+  if (mk.shadow && mk.shadow.a > 0) s += [160, 240].map(cx => F(`M${cx - 25} 206 Q${cx - 24} 164 ${cx} 164 Q${cx + 24} 164 ${cx + 25} 206 Q${cx} 178 ${cx - 25} 206 Z`, mk.shadow.c, (mk.shadow.a * .85).toFixed(2))).join('');
+  s += eye(160, 208, -1) + eye(240, 208, 1);
+  if (mk.lashes) s += `<g class="eo">` + [[-1, 160], [1, 240]].map(([o, cx]) => Ln(`M${cx - 14} 182 L${cx - 19} 172 M${cx - 3} 179 L${cx - 4} 168 M${cx + 9} 180 L${cx + 12} 170 M${cx + o * 22} 190 L${cx + o * 34} 186`, OL, 3.2)).join('') + `</g>`;
+  s += Ln('M197.5 233 Q200 236 202.5 233', SKD, 2.5);
+  const lp = mk.lips && mk.lips.a > 0 ? mk.lips : null;
+  s += `<g class="mn">${lp ? F(LIPS, lp.c, Math.min(1, lp.a).toFixed(2)) + Ln('M190 249 Q200 255 210 249', sh(lp.c, -.35), 2.6) : Ln('M190 248 Q200 257 210 248', '#9b3b55', 3.2)}</g>`
+    + `<g class="mh">${P('M186 246 Q200 268 214 246 Q200 251 186 246 Z', lp && lp.a > .5 ? sh(lp.c, -.1) : '#d9456b')}${F('M193 257 Q200 264 207 257 Q200 253 193 257 Z', '#ff9db3')}</g>`;
+  if (mk.whiskers) s += E(200, 231, 6, 4.5, '#ff7f9f', 0) + SYM(Ln('M152 240 L120 234 M152 247 L118 248 M152 254 L122 262', OL, 2.4, 'opacity=".85"'));
+  if (mk.glitter > 0) { const r = rng(42); const n = Math.round(mk.glitter * 16); for (let i = 0; i < n; i++) { const side = i % 2 ? 1 : -1, x = 200 + side * (38 + r() * 36), y = 172 + r() * 80; s += F(star(x, y, 3 + r() * 2.5, 1.3), i % 3 ? '#fff' : '#ffd84d', .95); } }
+  if (mk.stickers) s += mk.stickers.map(sticker).join('');
+  return s;
 }
 
 /* ---------- HAIR ---------- */
@@ -141,11 +162,13 @@ const BANGS = {
 const HV = 'var(--hair)', HD = 'var(--hairD)', HL = 'var(--hairL)';
 const TIE = '#ff7eb6';
 
-function hairFront(st, id) {
+const STREAK_PATHS = ['M200 84 Q186 118 172 156', 'M236 90 Q246 124 244 156', 'M160 96 Q140 126 134 160', 'M116 190 Q110 214 114 238', 'M284 190 Q290 214 286 238', 'M218 86 Q222 120 214 152', 'M180 88 Q166 122 156 156', 'M256 100 Q270 130 268 160'];
+function hairFront(st, id, streak) {
   const S = HAIR[st], y = S.lock;
   const d = `M104 ${y} C84 130 140 80 200 80 C260 80 316 130 296 ${y} Q290 ${y - 4} 284 ${y - 16} L283 172 ${BANGS[S.bang]} L116 ${y - 16} Q110 ${y - 4} 104 ${y} Z`;
   const inner = Ln('M200 84 Q186 118 172 156', HD, 2.5) + Ln('M236 90 Q246 124 244 156', HD, 2.5) + Ln('M160 96 Q140 126 134 160', HD, 2.5)
     + Ln('M116 190 Q110 214 114 238', HD, 2.5) + Ln('M284 190 Q290 214 286 238', HD, 2.5)
+    + (streak ? STREAK_PATHS.map((d, i) => Ln(d, streak === 'rainbow' ? RAINBOW[i % 6] : streak, 8, 'opacity=".9"')).join('') : '')
     + Ln('M130 118 Q200 86 270 118', HL, 9, 'opacity=".55"') + Ln('M150 106 L157 121', '#fff', 3, 'opacity=".65"');
   let extra = '';
   if (st === 'pigtails') extra = SYM(E(99, 150, 10, 13, TIE));
@@ -224,6 +247,9 @@ const HAND = E(259, 377, 11.5, 12.5, SK);
 
 /* ---------- ITEMS ---------- */
 const ART = {
+  /* BASICS (trash-can reset) */
+  't-basic': { color: '#FFFFFF', draw: k => SYM(P(SL_S, k.c)) + P(TEE, k.c) + Ln('M180 286 Q200 304 220 286', k.d, 3.5) },
+  'b-basic': { color: '#FFFFFF', draw: k => P('M164 350 L236 350 L243 404 Q224 410 205 406 L200 380 L195 406 Q176 410 157 404 Z', k.c) + Ln('M165 358 L235 358', k.d, 3) },
   /* TOPS */
   't-star': { color: '#A66CFF', draw: k => SYM(P(SL_S, k.c) + Ln('M139 325 Q151 332 165 330', '#fff', 4)) + P(TEE, '#fff') + Ln('M161 368 Q200 377 239 368', k.c, 5) + Ln('M180 286 Q200 304 220 286', k.c, 4.5) + P(star(200, 334, 22, 10), k.c) },
   't-hoodie': { color: '#7BD66A', draw: k => SYM(P(SL_L, k.c) + P(CUFF, k.d)) + P(TEE, k.c) + P('M160 364 Q200 373 240 364 L240 377 Q200 385 160 377 Z', k.d) + P('M176 342 L224 342 L230 362 L170 362 Z', k.d) + P(heart(200, 322, 12), '#ff6fa5') + P('M174 283 Q200 306 226 283 Q234 294 222 301 Q200 313 178 301 Q166 294 174 283 Z', k.l) + Ln('M193 304 L191 324', '#fff', 3) + Ln('M207 304 L209 324', '#fff', 3) },
@@ -386,5 +412,7 @@ const ICONS = {
   star: `<svg viewBox="0 0 48 48"><path d="${star(24, 25, 21, 9.5)}" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`,
   soundOn: `<svg viewBox="0 0 48 48"><path d="M8 18 H16 L26 9 V39 L16 30 H8 Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M32 17 Q37 24 32 31 M37 12 Q45 24 37 36" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
   soundOff: `<svg viewBox="0 0 48 48"><path d="M8 18 H16 L26 9 V39 L16 30 H8 Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M32 18 L42 30 M42 18 L32 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
+  home: `<svg viewBox="0 0 48 48"><path d="M7 23 L24 8 L41 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21 V40 H36 V21" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 40 V30 Q24 26 28 30 V40 Z" fill="#a66cff"/></svg>`,
+  trash: `<svg viewBox="0 0 48 48"><rect x="8" y="11" width="32" height="6" rx="3" fill="#fff"/><rect x="19" y="6" width="10" height="6" rx="2" fill="#fff"/><path d="M11 19 H37 L34 42 Q34 44 32 44 H16 Q14 44 14 42 Z" fill="#fff"/><path d="M19 24 L20 38 M24 24 L24 38 M29 24 L28 38" stroke="#7e8fc4" stroke-width="2.6" stroke-linecap="round"/></svg>`,
   hanger: `<g><path d="M50 30 Q50 18 60 18 Q70 18 70 28 Q70 36 60 40 L60 46 L18 76 Q12 82 20 84 H100 Q108 82 102 76 L60 46" fill="none" stroke="#c9bcd9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`,
 };
