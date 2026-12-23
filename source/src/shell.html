@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Luna's Boutique">
 <meta name="theme-color" content="#ffe3f1">
 <title>Luna's Boutique</title>
-<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room and a hair and makeup salon. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
+<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room, a hair and makeup salon, and a dollhouse to decorate. In the house, kids furnish a kitchen, bedroom and bathroom with about a hundred items that open, light up and make sounds. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
 <style>
 /*CSS*/
 </style>
@@ -33,6 +33,8 @@
       </g></g>
       <g id="L-pet"></g>
     </svg>
+    <svg id="room" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax meet"><g id="rBg"></g><g id="rItems"></g><g id="rLight"></g><g id="rDrag"></g></svg>
+    <div id="rooms"></div>
     <button id="logo" aria-label="Luna"></button>
     <div id="hint"></div><div id="ghost"></div><div id="cursor"></div>
     <div id="fx"></div>
@@ -56,6 +58,7 @@
   <div id="doors">
     <button class="door" id="goDress" aria-label="Dress Up"><div class="win"><svg viewBox="40 24 320 560" preserveAspectRatio="xMidYMax meet"><use href="#dollRoot"/><use href="#L-pet"/></svg></div><span class="lbl"></span></button>
     <button class="door" id="goSalon" aria-label="Salon"><div class="win"><svg id="salonWin" viewBox="40 40 320 330" preserveAspectRatio="xMidYMid meet"></svg></div><span class="lbl"></span></button>
+    <button class="door" id="goHouse" aria-label="House"><div class="win"><svg id="houseWin" viewBox="0 10 320 326" preserveAspectRatio="xMidYMax meet"></svg></div><span class="lbl"></span></button>
   </div>
   <div id="lfx"></div>
 </div>
@@ -66,7 +69,13 @@
 /*ART2*/
 </script>
 <script>
+/*HOUSEART*/
+</script>
+<script>
 /*APP*/
+</script>
+<script>
+/*HOUSE*/
 </script>
 <script>
 /*BOUTIQUE*/

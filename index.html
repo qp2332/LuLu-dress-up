@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Luna's Boutique">
 <meta name="theme-color" content="#ffe3f1">
 <title>Luna's Boutique</title>
-<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room and a hair and makeup salon. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
+<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room, a hair and makeup salon, and a dollhouse to decorate. In the house, kids furnish a kitchen, bedroom and bathroom with about a hundred items that open, light up and make sounds. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -252,6 +252,78 @@ body:not([data-mode=home]) #landing { opacity: 0; pointer-events: none; transfor
   #doors { height: clamp(160px, 26vh, 260px); }
 }
 
+/* ---------- house ---------- */
+#room, #rooms { display: none; }
+body[data-mode=house] #room { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; }
+body[data-mode=house] #doll { opacity: 0; pointer-events: none; }
+body[data-mode=house] #bg, body[data-mode=house] #logo { display: none; }
+body[data-mode=house] #stage { touch-action: none; }
+#rLight { pointer-events: none; } #rDrag { pointer-events: none; }
+#room .hi { cursor: grab; }
+.hib, .hib * { transform-box: view-box; }
+.hib { transform-origin: 0 0; }
+.sleep .eo { display: none; } .sleep .ec { display: inline; }
+#room.slide { animation: roomin .35s ease-out; }
+@keyframes roomin { from { transform: translateX(70px); opacity: .2; } to { transform: none; opacity: 1; } }
+body[data-mode=house] #rooms { display: flex; flex-direction: column; gap: 10px; position: absolute; z-index: 5; right: 16px; top: 172px; }
+.rb { width: 76px; height: 76px; border-radius: 24px; border: 4px solid #fff; background: var(--tc); padding: 6px; box-shadow: 0 5px 0 rgba(60, 30, 90, .18); transition: transform .15s; }
+.rb svg { width: 100%; height: 100%; overflow: visible; }
+.rb.on { box-shadow: 0 0 0 5px #a66cff, 0 6px 0 5px rgba(60, 30, 90, .18); transform: scale(1.04); }
+body.show #rooms { opacity: 0; pointer-events: none; }
+body.show .hchar { animation: dance 1s ease-in-out infinite; }
+body.show #rItems .hi:nth-child(3n) > .hib:not(.hchar) { animation: h-nudge .5s ease-in-out infinite alternate; }
+body.hdrag #bTrash { background: #ff5a5f; transform: scale(1.12); }
+body.hdrag #bTrash.hot { transform: scale(1.4) rotate(-8deg); }
+.h-pop { animation: h-pop .4s ease; } @keyframes h-pop { 0% { transform: scale(.86); } 55% { transform: scale(1.1); } 100% { transform: none; } }
+.h-nudge { animation: h-nudge .3s ease; } @keyframes h-nudge { 35% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
+.h-boing { animation: h-boing .6s ease; } @keyframes h-boing { 20% { transform: scale(1.1, .8); } 45% { transform: translateY(-20px) scale(.94, 1.08); } 70% { transform: scale(1.06, .92); } }
+.h-chomp { animation: h-chomp .2s ease 3; } @keyframes h-chomp { 50% { transform: scale(1.03, .96); } }
+.h-shake { animation: h-shake .12s linear infinite; } @keyframes h-shake { 25% { transform: translateX(-1.6px) rotate(-.6deg); } 75% { transform: translateX(1.6px) rotate(.6deg); } }
+.h-rock { animation: h-rock .72s ease-in-out infinite; } @keyframes h-rock { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.h-sweep { animation: h-sweep .45s ease-in-out infinite; } @keyframes h-sweep { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateX(14px); } }
+.h-bounce { animation: h-bounce .5s cubic-bezier(.3, 0, .7, 1) infinite; } @keyframes h-bounce { 0%, 100% { transform: scale(1.08, .9); } 50% { transform: translateY(-80px); } }
+.h-drive { animation: h-drive 1.3s ease-in-out; } @keyframes h-drive { 30% { transform: translateX(60px); } 70% { transform: translateX(-50px); } }
+.h-toss { animation: h-nudge .4s ease infinite; }
+.h-flip { animation: h-flip .8s ease-in-out infinite; } @keyframes h-flip { 50% { transform: translateY(-54px); } }
+.h-spin { animation: spin 1s linear infinite; } .h-spin2 { animation: h-wob .3s ease-in-out infinite alternate; }
+.h-spinx, .h-hopx, .h-wob { animation: h-wob .45s ease-in-out infinite alternate; } @keyframes h-wob { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+.h-hopx { animation-name: h-hopx; } @keyframes h-hopx { from { transform: translate(-20px, 0); } to { transform: translate(26px, -8px); } }
+.h-steam { animation: h-steam 1.1s ease-in-out infinite alternate; } @keyframes h-steam { from { transform: translateY(4px); opacity: .5; } to { transform: translateY(-7px); opacity: 1; } }
+.h-pour path:last-child, .h-rain path { animation: h-flow .45s linear infinite; } @keyframes h-flow { to { stroke-dashoffset: -28; } } .h-pour path:last-child { animation-name: h-flow2; } @keyframes h-flow2 { to { stroke-dashoffset: -18; } }
+.h-tw { animation: h-tw .9s ease-in-out infinite alternate; } @keyframes h-tw { to { opacity: .45; } }
+.h-zz { animation: h-zz 1.8s ease-in-out infinite; } @keyframes h-zz { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+#goHouse { --dc: #4db6e8; animation-delay: -.8s; } #goHouse .win { background: linear-gradient(#bfe9ff, #e4f8dc); }
+#doors { gap: 2.6vw; padding-left: 3vw; padding-right: 3vw; } .door { flex-basis: min(29vw, 300px); }
+@media (max-width: 600px) { .lbl { font-size: 15.5px; } .lbl svg { display: none; } .door { flex-basis: 30vw; border-width: 4px; border-radius: 26px 26px 20px 20px; } }
+@media (orientation: landscape) {
+  body[data-mode=house]:not(.show) #app { grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) 236px; }
+  body[data-mode=house].show #app { grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) 0px; }
+  body[data-mode=house] #stage { margin-bottom: 12px; }
+  body[data-mode=house]:not(.show) #wardrobe { margin: 0 14px 14px; }
+  body[data-mode=house] #wardrobe { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 74px minmax(0, 1fr); background: var(--pc); }
+  body[data-mode=house] #panel { display: contents; }
+  body[data-mode=house] #tabs { flex-direction: row; gap: 10px; padding: 9px 14px; background: none; overflow: visible; }
+  body[data-mode=house] .tab { width: 58px; height: 58px; border-radius: 19px; padding: 5px; }
+  body[data-mode=house] #swatches { grid-column: 2; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 6px 12px; gap: 9px; }
+  body[data-mode=house] .sw { flex: 0 0 auto; width: 40px; height: 40px; }
+  body[data-mode=house] #grid { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 6px 18px 18px; touch-action: pan-x; }
+  body[data-mode=house] #grid .item { flex: 0 0 auto; height: 100%; aspect-ratio: 1; border-radius: 24px; padding: 8px; touch-action: pan-x; }
+}
+@media (orientation: portrait) {
+  body[data-mode=house]:not(.show) #app { grid-template-rows: calc((100vw - 28px) * .64 + 122px) minmax(0, 1fr); }
+  body[data-mode=house] .btn { width: 68px; height: 68px; top: 14px; }
+  body[data-mode=house] #bUndo { left: 92px; top: 14px; } body[data-mode=house] #bDice { left: 168px; top: 14px; } body[data-mode=house] #bTrash { left: 244px; top: 14px; }
+  body[data-mode=house] #bSound { right: 92px; top: 14px; width: 68px; height: 68px; padding: 13px; }
+  body[data-mode=house] #rooms { flex-direction: row; top: 14px; right: auto; left: 328px; } .rb { width: 68px; height: 68px; border-radius: 22px; }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  body[data-mode=house]:not(.show) #app { grid-template-rows: calc((100vw - 20px) * .64 + 132px) minmax(0, 1fr); }
+  body[data-mode=house] .btn { width: 48px; height: 48px; padding: 8px; border-width: 4px; top: 10px; }
+  body[data-mode=house] #bHome { left: 10px; } body[data-mode=house] #bUndo { left: 64px; top: 10px; } body[data-mode=house] #bDice { left: 118px; top: 10px; } body[data-mode=house] #bTrash { left: 172px; top: 10px; }
+  body[data-mode=house] #bShow { right: 10px; } body[data-mode=house] #bSound { right: 64px; top: 10px; width: 48px; height: 48px; padding: 9px; }
+  body[data-mode=house] #rooms { top: 66px; left: 50%; transform: translateX(-50%); } .rb { width: 54px; height: 54px; border-radius: 18px; border-width: 3px; }
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -276,6 +348,8 @@ body:not([data-mode=home]) #landing { opacity: 0; pointer-events: none; transfor
       </g></g>
       <g id="L-pet"></g>
     </svg>
+    <svg id="room" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax meet"><g id="rBg"></g><g id="rItems"></g><g id="rLight"></g><g id="rDrag"></g></svg>
+    <div id="rooms"></div>
     <button id="logo" aria-label="Luna"></button>
     <div id="hint"></div><div id="ghost"></div><div id="cursor"></div>
     <div id="fx"></div>
@@ -299,6 +373,7 @@ body:not([data-mode=home]) #landing { opacity: 0; pointer-events: none; transfor
   <div id="doors">
     <button class="door" id="goDress" aria-label="Dress Up"><div class="win"><svg viewBox="40 24 320 560" preserveAspectRatio="xMidYMax meet"><use href="#dollRoot"/><use href="#L-pet"/></svg></div><span class="lbl"></span></button>
     <button class="door" id="goSalon" aria-label="Salon"><div class="win"><svg id="salonWin" viewBox="40 40 320 330" preserveAspectRatio="xMidYMid meet"></svg></div><span class="lbl"></span></button>
+    <button class="door" id="goHouse" aria-label="House"><div class="win"><svg id="houseWin" viewBox="0 10 320 326" preserveAspectRatio="xMidYMax meet"></svg></div><span class="lbl"></span></button>
   </div>
   <div id="lfx"></div>
 </div>
@@ -875,6 +950,208 @@ const SPARK_C = ['#ff6fb5', '#ffd84d', '#a66cff', '#5bc0f8', '#7bd66a'];
 </script>
 <script>
 /* ============================================================
+   LUNA'S HOUSE — ART (all original)
+   Every item is drawn around its own origin: x=0 is the middle, y=0 is the
+   bottom (where it touches the floor, shelf or wall spot); up is negative.
+   Room space is 1000 x 640 with the floor starting at y=420.
+   ============================================================ */
+const HR = (x, y, w, h, r, f, s = 1, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${s ? ST : ''} ${a}/>`;
+const HS = s => SYM(s, 0);
+const HT = (x, y, s, inner, r = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})">${inner}</g>`;
+const WOOD = '#d9a066', WOODD = '#b98046', STEEL = '#dfe5f0', STEELD = '#b9c2d6', DARK = '#3b3346', WATER = '#8fd8ff';
+const knob = (x, y, c = '#ffd84d', r = 4) => C(x, y, r, c);
+const steam = (x, y) => `<g class="h-steam">${Ln(`M${x - 10} ${y} q-8 -10 0 -20 q8 -10 0 -20`, '#fff', 4, 'opacity=".9"')}${Ln(`M${x + 10} ${y} q-8 -10 0 -20 q8 -10 0 -20`, '#fff', 4, 'opacity=".9"')}</g>`;
+const pour = (x, y, h) => `<g class="h-pour">${Ln(`M${x} ${y} v${h}`, WATER, 9)}${Ln(`M${x - 1.5} ${y} v${h}`, '#fff', 2.5, 'stroke-dasharray="8 10"')}</g>`;
+const suds = list => list.map(([x, y, r]) => C(x, y, r, '#fff', 0, 'stroke="#b9e2fb" stroke-width="2"')).join('');
+const cabinet = (w, h, k, doors) => HR(-w / 2, -h, w, h - 8, 8, k.c) + HR(-w / 2 + 6, -10, w - 12, 10, 2, k.dd) + doors;
+const door2 = (w, h, k, top = 26) => HS(HR(5, -h + top, w / 2 - 13, h - top - 20, 7, k.l) + knob(14, -h + top + 24));
+const counterTop = w => HR(-w / 2 - 5, -153, w + 10, 15, 6, '#fff');
+const faucet = (x, y, s = 1) => HT(x, y, s, Ln('M0 0 V-34 Q0 -50 15 -50 Q28 -50 28 -36', OL, 13) + Ln('M0 0 V-34 Q0 -50 15 -50 Q28 -50 28 -36', STEELD, 7) + C(-13, -8, 5.5, '#ff7eb6') + C(13, -8, 5.5, '#5bc0f8'));
+function bedBack(k) { return HR(-108, -192, 216, 160, 34, k.c) + HR(-92, -176, 184, 100, 24, k.l) + P(heart(0, -156, 12), k.d) + HR(-102, -96, 204, 64, 14, '#fff') + HR(-62, -128, 124, 46, 22, '#fff') + Ln('M-46 -92 Q0 -84 46 -92', '#e3d7f2', 3); }
+function bedFront(k, u) { const d = 'M-110 -88 Q0 -106 110 -88 L114 -28 Q0 -14 -114 -28 Z'; return patch(u, d, k.l, [[-84, -66], [-44, -74], [0, -76], [44, -74], [84, -66], [-64, -46], [-22, -50], [22, -50], [64, -46]].map(([x, y]) => F(heart(x, y, 7), '#fff')).join('')) + Ln('M-109 -78 Q0 -96 109 -78', '#fff', 7) + HR(-114, -42, 228, 32, 14, k.c) + HS(HR(88, -14, 16, 14, 4, k.dd)); }
+
+/* kind: big | small | wall | rug | food.   surf: flat tops things can stand on [x1, x2, y].
+   seat: where a doll can go.   act: what a tap does.   gives: what hops out. */
+const HOUSE = {
+  /* ================= KITCHEN — furniture ================= */
+  fridge: { name: 'Refrigerator', in: 'k', kind: 'big', w: 124, h: 274, c: '#A8DEFF', act: 'give', gives: ['milk', 'apple', 'strawberry', 'cheese', 'juice', 'carrot', 'icecream', 'watermelon'], snd: 'door', surf: [[-55, 55, -272]],
+    draw: (k, on) => HS(HR(30, -12, 18, 12, 3, DARK)) + HR(-60, -272, 120, 264, 18, k.c) + (on
+      ? HR(-50, -262, 100, 244, 10, '#f2fbff') + [-206, -150, -92].map(y => Ln(`M-48 ${y} H48`, '#b9d9ec', 4)).join('') + HT(-28, -206, .7, HOUSE.milk.draw(cs('#fff'))) + HT(6, -206, .7, HOUSE.apple.draw(cs('#FF5A5F'))) + HT(32, -206, .6, HOUSE.juice.draw(cs('#FF9F43'))) + HT(-22, -150, .7, HOUSE.cheese.draw(cs('#FFD93D'))) + HT(22, -150, .7, HOUSE.cupcake.draw(cs('#FF9ECF'))) + HT(-20, -92, .75, HOUSE.watermelon.draw(cs('#FF5A5F'))) + HT(26, -92, .7, HOUSE.broccoli.draw(cs('#7BD66A'))) + HR(-42, -76, 84, 46, 8, '#d7efff') + HT(-14, -34, .7, HOUSE.carrot.draw(cs('#FF9F43'))) + HT(18, -34, .7, HOUSE.strawberry.draw(cs('#FF5A5F')))
+        + P('M-60 -272 L-104 -256 L-104 6 L-60 -8 Z', k.l) + Ln('M-98 -196 L-66 -204 M-98 -130 L-66 -138 M-98 -60 L-66 -68', k.d, 5)
+      : Ln('M-60 -184 H60', OL, 3) + HR(38, -240, 9, 40, 4.5, '#fff') + HR(38, -170, 9, 66, 4.5, '#fff') + Ln('M-46 -252 V-206', '#fff', 6, 'opacity=".7"') + HR(-42, -162, 48, 54, 4, '#fff') + C(-18, -142, 9, '#ffd84d', 0) + Ln('M-34 -118 Q-26 -128 -18 -118 T-2 -118', '#7bd66a', 4) + F(heart(-18, -166, 7), '#ff4f9a') + F(star(-20, -222, 11, 5), '#ffd84d') + F(heart(8, -210, 9), '#ff7eb6')) },
+  stove: { name: 'Stove', in: 'k', kind: 'big', w: 124, h: 178, c: '#FF7EB6', act: 'give', gives: ['cookie', 'pizza', 'cupcake', 'pancakes'], snd: 'oven', surf: [[-56, 56, -150]],
+    draw: (k, on) => HR(-60, -180, 120, 34, 10, k.l) + [-38, -13, 13, 38].map((x, i) => C(x, -164, 7, ['#fff', '#ffd84d', '#fff', '#ffd84d'][i]) + Ln(`M${x} -164 v-5`, OL, 2)).join('') + HR(-60, -148, 120, 140, 10, k.c) + HR(-52, -10, 104, 10, 3, k.dd) + HR(-62, -154, 124, 13, 6, DARK) + (on ? HS(F('M18 -154 q-5 -10 2 -16 q1 6 5 7 q2 -7 1 -12 q12 10 6 21 Z', '#ff9f43') + F('M22 -154 q-1 -6 4 -8 q4 4 2 8 Z', '#ffe066')) : HS(HR(16, -158, 32, 5, 2, '#6b6378', 0))) + HR(-46, -112, 92, 72, 12, on ? '#ffb347' : '#5a4f6b') + (on ? HR(-34, -72, 68, 6, 3, '#8a5a2c', 0) + [-20, 0, 20].map(x => E(x, -76, 9, 6, '#d9914a', 0)).join('') + F('M-40 -106 h80 v10 h-80 Z', '#ffe066', .6) : Ln('M-34 -98 L-14 -98 M-34 -88 L-24 -88', '#fff', 4, 'opacity=".5"')) + HR(-42, -130, 84, 9, 4.5, '#fff') + HR(-46, -32, 92, 16, 6, k.l) },
+  sink: { name: 'Kitchen sink', in: 'k', kind: 'big', w: 176, h: 200, c: '#5DE2B0', act: 'toggle', snd: 'water', surf: [[-84, -46, -153], [46, 84, -153]],
+    draw: (k, on) => cabinet(168, 146, k, door2(168, 146, k)) + counterTop(168) + faucet(-12, -150) + (on ? pour(16, -184, 34) : '') + P('M-44 -154 H46 L40 -134 Q38 -128 30 -128 H-28 Q-36 -128 -38 -134 Z', STEEL) + (on ? suds([[-22, -154, 8], [-6, -157, 9], [12, -154, 8], [28, -156, 9]]) : '') },
+  counter: { name: 'Counter', in: 'k', kind: 'big', w: 150, h: 153, c: '#CDB4FF', act: 'toggle', snd: 'drawer', surf: [[-72, 72, -153]],
+    draw: (k, on) => cabinet(144, 146, k, [0, 1, 2].map(i => { const o = on && i === 0; return (o ? HR(-58, -128, 116, 22, 3, DARK) + HT(-30, -112, .5, HOUSE.utensils.tools()) : '') + HR(-60, -126 + i * 37 + (o ? 14 : 0), 120, 31, 7, k.l) + HR(-16, -114 + i * 37 + (o ? 14 : 0), 32, 7, 3.5, '#ffd84d'); }).join('')) + counterTop(144) },
+  dishwasher: { name: 'Dishwasher', in: 'k', kind: 'big', w: 116, h: 153, c: '#E8E6F0', act: 'pulse', ms: 2600, snd: 'swish', surf: [[-54, 54, -153]],
+    draw: (k, on) => cabinet(110, 146, k, HR(-48, -134, 96, 22, 7, DARK) + [-34, -22].map(x => C(x, -123, 4, on ? '#7bd66a' : '#8d86a0', 0)).join('') + HR(8, -128, 32, 10, 3, on ? '#7bf0c0' : '#6b6378', 0) + HR(-48, -106, 96, 86, 10, on ? '#bfe9ff' : k.d) + (on ? `<g class="h-spin2">` + C(-18, -56, 17, '#fff') + C(18, -56, 17, '#ffd6ea') + `</g>` + suds([[-34, -30, 8], [-14, -28, 10], [10, -30, 9], [32, -28, 8], [-34, -88, 6], [30, -92, 7]]) : HR(-30, -98, 60, 9, 4.5, '#fff') + Ln('M-38 -74 V-34', '#fff', 5, 'opacity=".6"'))) + counterTop(110) },
+  table: { name: 'Table', in: 'k', kind: 'big', w: 250, h: 116, c: '#FFD93D', act: 'wig', snd: 'knock', surf: [[-116, 116, -112]],
+    draw: k => HS(HR(84, -104, 18, 104, 6, WOOD)) + HR(-124, -118, 248, 20, 10, WOOD) + P(`M-108 -118 H108 L112 -92${scallop(-112, 112, -92, 8, 15)} Z`, k.c) + [-84, -42, 0, 42, 84].map(x => C(x, -104, 4.5, '#fff', 0)).join('') },
+  chair: { name: 'Chair', in: 'kb', kind: 'big', max: 4, w: 82, h: 152, c: '#5BC0F8', act: 'wig', snd: 'knock', seat: { x: 0, y: -76, m: 'sit' }, surf: [[-30, 30, -80]],
+    draw: k => HS(HR(26, -150, 11, 80, 5, k.d)) + HR(-34, -152, 68, 40, 14, k.c) + P(heart(0, -134, 9), '#fff') + Ln('M-28 -96 H28', k.d, 7), front: k => HS(HR(24, -68, 11, 68, 5, k.d)) + HR(-39, -82, 78, 18, 9, k.c) },
+  bin: { name: 'Trash can', in: 'kB', kind: 'big', w: 66, h: 98, c: '#8FA3B8', act: 'toggle', snd: 'lid',
+    draw: (k, on) => P('M-28 -78 H28 L23 -6 Q22 0 16 0 H-16 Q-22 0 -23 -6 Z', k.c) + Ln('M-12 -62 L-10 -16 M12 -62 L10 -16', k.d, 4) + HR(-12, -7, 24, 8, 4, DARK) + (on ? HT(-30, -82, 1, HR(0, -9, 62, 14, 7, k.l) + C(31, -13, 5, k.l), -62) + HT(4, -78, 1, F('M-10 0 q-8 -14 4 -16 q10 -8 14 4 q10 4 2 12 Z', '#fff')) : HR(-33, -90, 66, 14, 7, k.l) + C(0, -94, 5.5, k.l)) },
+  broom: { name: 'Broom', in: 'k', kind: 'big', w: 60, h: 190, c: '#FF9F43', act: 'pulse', ms: 900, cls: 'h-sweep', snd: 'sweep',
+    draw: k => HR(-4, -188, 8, 142, 4, WOOD) + P('M-14 -52 H14 L26 0 H-26 Z', '#ffe08a') + Ln('M-12 -30 L-16 -4 M0 -32 V-4 M12 -30 L16 -4', '#d9ae3c', 3) + HR(-17, -60, 34, 13, 5, k.c) },
+
+  /* ================= KITCHEN — little things ================= */
+  microwave: { name: 'Microwave', in: 'k', kind: 'small', w: 96, h: 60, c: '#FF7EB6', act: 'give', gives: ['popcorn'], snd: 'micro', surf: [[-42, 42, -58]], draw: (k, on) => HR(-47, -58, 94, 56, 9, k.c) + HR(-39, -50, 58, 40, 7, on ? '#ffe28a' : '#5a4f6b') + (on ? `<g class="h-spin2">${E(-10, -20, 20, 5, '#fff')}</g>` + HT(-10, -20, .5, HOUSE.popcorn.draw(cs('#FF5A5F'))) : Ln('M-32 -42 L-18 -42', '#fff', 4, 'opacity=".5"')) + HR(26, -50, 14, 10, 2, on ? '#7bf0c0' : DARK, 0) + [-32, -22, -12].map(y => C(33, y, 3.4, '#fff', 0)).join('') },
+  toaster: { name: 'Toaster', in: 'k', kind: 'small', w: 66, h: 52, c: '#A8DEFF', act: 'give', gives: ['toast'], snd: 'toast', draw: (k, on) => (on ? HT(-12, -30, .7, HOUSE.toast.draw(cs('#E8B06A'))) + HT(12, -30, .7, HOUSE.toast.draw(cs('#E8B06A'))) : '') + HR(-32, -44, 64, 42, 16, k.c) + Ln('M-16 -36 H16', k.d, 4) + HR(30, on ? -20 : -34, 9, 8, 3, DARK) + F(star(0, -18, 8, 3.6), '#fff') },
+  blender: { name: 'Blender', in: 'k', kind: 'small', w: 48, h: 88, c: '#7BD66A', act: 'pulse', ms: 1800, cls: 'h-shake', snd: 'blend', draw: (k, on, u) => patch(u, 'M-20 -80 H20 L14 -28 H-14 Z', '#eaf8ff', HR(-24, on ? -72 : -56, 48, 50, 0, '#ff9ecf', 0) + (on ? `<g class="h-spin2">${C(-7, -50, 5, '#ff5a5f', 0)}${C(7, -42, 5, '#ffd84d', 0)}</g>` : C(-5, -46, 4.5, '#ff5a5f', 0) + C(6, -38, 4.5, '#ff5a5f', 0))) + Ln('M20 -72 Q32 -70 28 -54 Q26 -44 17 -44', k.d, 5) + HR(-23, -88, 46, 10, 5, k.c) + P('M-17 -28 H17 L21 0 H-21 Z', k.c) + C(0, -13, 5, '#fff') },
+  kettle: { name: 'Tea kettle', in: 'k', kind: 'small', w: 66, h: 66, c: '#FF5A5F', act: 'pulse', ms: 1900, snd: 'whistle', draw: (k, on) => Ln('M-18 -42 Q0 -72 18 -42', OL, 10) + Ln('M-18 -42 Q0 -72 18 -42', DARK, 5) + P('M22 -28 L40 -44 L44 -38 L26 -12 Z', k.d) + P('M-27 -8 Q-30 -44 0 -44 Q30 -44 27 -8 Q26 0 18 0 H-18 Q-26 0 -27 -8 Z', k.c) + C(0, -46, 5, '#ffd84d') + Ln('M-16 -30 Q-14 -36 -8 -37', '#fff', 4, 'opacity=".7"') + (on ? HT(46, -46, .6, steam(0, 0)) : '') },
+  mixer: { name: 'Mixer', in: 'k', kind: 'small', w: 88, h: 84, c: '#FF9ECF', act: 'pulse', ms: 1800, snd: 'blend', draw: (k, on) => HR(-40, -12, 80, 12, 5, k.c) + HR(-40, -66, 22, 58, 8, k.c) + HR(-40, -84, 76, 28, 14, k.c) + C(28, -70, 5, '#fff') + `<g class="${on ? 'h-wob' : ''}">${Ln('M14 -56 V-34', STEELD, 5)}</g>` + P('M-8 -42 H40 Q38 -12 26 -12 H6 Q-6 -12 -8 -42 Z', STEEL) + E(16, -42, 24, 5, '#fff3d6') },
+  coffee: { name: 'Coffee maker', in: 'k', kind: 'small', w: 62, h: 78, c: '#6E5A7E', act: 'pulse', ms: 1800, snd: 'water', draw: (k, on) => HR(-29, -76, 58, 74, 9, k.c) + HR(-20, -52, 40, 44, 5, '#efe6f7') + (on ? Ln('M0 -52 V-30', '#7a4a2c', 4) : '') + P('M-14 -32 H14 L11 -8 H-11 Z', '#fff') + F('M-12 -24 H12 L10 -11 H-10 Z', '#7a4a2c') + C(-14, -64, 4, on ? '#7bd66a' : '#ff5a5f', 0) + (on ? HT(0, -34, .5, steam(0, 0)) : '') },
+  cookiejar: { name: 'Cookie jar', in: 'k', kind: 'small', w: 52, h: 70, c: '#FFB27A', act: 'give', gives: ['cookie'], snd: 'lid', draw: (k, on) => P('M-24 -46 Q-28 0 -16 0 H16 Q28 0 24 -46 Z', k.c) + C(0, -22, 12, '#d9914a') + [[-4, -25], [4, -20], [-2, -16]].map(([x, y]) => C(x, y, 2, '#6b3f22', 0)).join('') + HT(0, on ? -62 : -46, 1, HR(-26, -10, 52, 12, 6, k.l) + C(0, -14, 5, k.l), on ? -14 : 0) },
+  fruitbowl: { name: 'Fruit bowl', in: 'k', kind: 'small', w: 86, h: 62, c: '#5BC0F8', act: 'give', gives: ['apple', 'banana', 'strawberry'], snd: 'pop', draw: k => HT(-20, -22, .75, HOUSE.apple.draw(cs('#FF5A5F'))) + HT(20, -22, .75, HOUSE.apple.draw(cs('#7BD66A'))) + HT(0, -28, .85, HOUSE.banana.draw(cs('#FFD93D'))) + C(-2, -30, 12, '#ff9f43') + P('M-42 -30 H42 Q36 -2 16 -2 H-16 Q-36 -2 -42 -30 Z', k.c) + Ln('M-34 -20 Q0 -12 34 -20', '#fff', 3.5) },
+  pot: { name: 'Soup pot', in: 'k', kind: 'small', w: 82, h: 60, c: '#A66CFF', act: 'pulse', ms: 2000, snd: 'bubble', draw: (k, on) => HS(HR(28, -34, 14, 9, 4, k.dd)) + HR(-31, -42, 62, 42, 9, k.c) + Ln('M-20 -30 V-12', '#fff', 4, 'opacity=".6"') + (on ? HT(0, -48, .8, steam(0, 0)) + HT(0, -50, 1, HR(-34, -4, 68, 10, 5, k.l) + C(0, -8, 5, '#ffd84d'), -8) : HR(-34, -50, 68, 10, 5, k.l) + C(0, -54, 5, '#ffd84d')) },
+  pan: { name: 'Frying pan', in: 'k', kind: 'small', w: 100, h: 26, c: '#4A4458', act: 'pulse', ms: 1600, cls: 'h-toss', snd: 'sizzle', draw: (k, on) => HR(18, -16, 48, 8, 4, WOOD) + `<g class="${on ? 'h-flip' : ''}">${E(-10, -17, 20, 7, '#fff') + E(-10, -19, 8, 4.5, '#ffd84d', 0)}</g>` + P('M-40 -16 H22 Q18 0 6 0 H-24 Q-36 0 -40 -16 Z', k.c) },
+  dishes: { name: 'Plates', in: 'k', kind: 'small', w: 66, h: 34, c: '#FF9ECF', act: 'wig', snd: 'clink', draw: k => [0, 1, 2, 3].map(i => E(0, -5 - i * 7, 31, 6, i % 2 ? '#fff' : k.c)).join('') },
+  cup: { name: 'Cup', in: 'kB', kind: 'small', w: 38, h: 36, c: '#5DE2B0', act: 'wig', snd: 'clink', draw: k => Ln('M12 -26 Q24 -26 22 -15 Q20 -8 11 -8', OL, 7) + Ln('M12 -26 Q24 -26 22 -15 Q20 -8 11 -8', k.c, 3) + P('M-15 -34 H15 L12 -4 Q12 0 8 0 H-8 Q-12 0 -12 -4 Z', k.c) + F(heart(0, -17, 6), '#fff') },
+  utensils: { name: 'Spoons and spatulas', in: 'k', kind: 'small', w: 46, h: 84, c: '#FFD93D', act: 'wig', snd: 'clink', tools: () => Ln('M-10 0 L-16 -40', WOODD, 5) + E(-17, -46, 7, 10, WOOD) + Ln('M0 0 V-42', WOODD, 5) + HR(-8, -62, 16, 22, 4, '#ff7eb6') + Ln('M10 0 L16 -38', WOODD, 5) + E(18, -46, 8, 11, STEEL), draw: k => HT(0, -28, .85, HOUSE.utensils.tools()) + P('M-19 -36 H19 L16 0 H-16 Z', k.c) + Ln('M-16 -26 H16', '#fff', 4) },
+  towels: { name: 'Paper towels', in: 'k', kind: 'small', w: 44, h: 72, c: '#FFFFFF', act: 'wig', snd: 'sweep', draw: k => HR(-3, -72, 6, 66, 3, WOODD) + HR(-17, -62, 34, 54, 6, k.c) + P('M17 -58 L25 -50 L24 -10 L17 -12 Z', '#fff') + [-46, -30].map(y => F(heart(0, y, 5), '#ffb3d1')).join('') + HR(-22, -8, 44, 8, 4, WOOD) },
+  dishsoap: { name: 'Dish soap', in: 'k', kind: 'small', w: 32, h: 58, c: '#7BD66A', act: 'pulse', ms: 1200, snd: 'squish', care: 'bubbles', draw: (k, on) => HR(-5, -57, 10, 12, 3, '#fff') + P('M-14 -38 Q-14 -46 -6 -46 H6 Q14 -46 14 -38 L12 0 H-12 Z', k.c) + E(0, -20, 8, 9, '#fff', 0) + F(`M0 -27 Q5 -20 0 -14 Q-5 -20 0 -27 Z`, k.d) + (on ? suds([[-14, -62, 6], [4, -70, 8], [16, -60, 5]]) : '') },
+  petbowl: { name: 'Pet bowl', in: 'k', kind: 'small', w: 62, h: 26, c: '#FF5A5F', act: 'toggle', snd: 'crunch', draw: (k, on) => (on ? [[-14, -20], [-4, -24], [6, -21], [15, -19], [0, -18]].map(([x, y]) => C(x, y, 5.5, '#c98e5a')).join('') : E(0, -19, 21, 4, k.dd)) + P('M-22 -18 H22 L30 0 H-30 Z', k.c) + HT(0, -5, .8, E(0, 0, 4.5, 3.5, '#fff', 0) + [-6, -2, 2, 6].map((x, i) => C(x, i % 3 ? -6.5 : -4, 1.7, '#fff', 0)).join('')) },
+
+  /* ================= FOOD ================= */
+  apple: { name: 'Apple', in: 'k', kind: 'food', w: 40, h: 44, c: '#FF5A5F', draw: k => P('M0 -30 Q-20 -38 -19 -18 Q-17 0 -5 0 Q0 -3 5 0 Q17 0 19 -18 Q20 -38 0 -30 Z', k.c) + Ln('M0 -30 Q0 -38 4 -42', WOODD, 3.5) + F('M4 -38 Q14 -46 17 -36 Q10 -32 4 -38 Z', '#5cc45a') + Ln('M-11 -22 Q-11 -27 -7 -28', '#fff', 3.5) },
+  banana: { name: 'Banana', in: 'k', kind: 'food', w: 52, h: 36, c: '#FFD93D', draw: k => P('M-23 -32 Q-20 -4 12 -2 Q24 -4 23 -10 Q-4 -10 -14 -34 Z', k.c) + Ln('M-17 -28 Q-10 -9 14 -7', k.d, 2.5) },
+  strawberry: { name: 'Strawberry', in: 'k', kind: 'food', w: 38, h: 40, c: '#FF5A5F', draw: k => P('M0 0 Q-20 -14 -16 -28 Q0 -36 16 -28 Q20 -14 0 0 Z', k.c) + [[-7, -22], [6, -22], [0, -14], [-7, -13], [7, -12]].map(([x, y]) => E(x, y, 1.3, 2.2, '#ffe066', 0)).join('') + P('M-13 -30 L-5 -30 L0 -38 L5 -30 L13 -30 L5 -25 H-5 Z', '#5cc45a') },
+  watermelon: { name: 'Watermelon', in: 'k', kind: 'food', w: 60, h: 36, c: '#FF5A5F', draw: k => P('M-29 -28 H29 Q26 0 0 0 Q-26 0 -29 -28 Z', '#5cc45a') + F('M-23 -27 H23 Q20 -7 0 -7 Q-20 -7 -23 -27 Z', k.c) + [[-10, -20], [0, -15], [10, -20]].map(([x, y]) => E(x, y, 1.8, 3, DARK, 0)).join('') },
+  carrot: { name: 'Carrot', in: 'k', kind: 'food', w: 34, h: 52, c: '#FF9F43', draw: k => Ln('M0 -36 L-8 -50 M0 -36 V-52 M0 -36 L8 -50', '#5cc45a', 5) + P('M-11 -34 Q0 -42 11 -34 L2 0 H-2 Z', k.c) + Ln('M-6 -26 H1 M0 -17 H5', k.d, 2.5) },
+  broccoli: { name: 'Broccoli', in: 'k', kind: 'food', w: 44, h: 44, c: '#7BD66A', draw: k => P('M-7 -20 H7 L6 0 H-6 Z', '#bfe8a0') + C(-12, -24, 10, k.c) + C(12, -24, 10, k.c) + C(0, -32, 12, k.c) + C(0, -23, 9, k.c, 0) },
+  cheese: { name: 'Cheese', in: 'k', kind: 'food', w: 52, h: 38, c: '#FFD93D', draw: k => P('M-25 -18 L18 -36 L25 -18 Z', k.l) + P('M-25 -18 H25 V0 H-25 Z', k.c) + C(-10, -8, 4, k.d, 0) + C(6, -11, 3, k.d, 0) + C(16, -5, 3, k.d, 0) },
+  egg: { name: 'Egg', in: 'k', kind: 'food', w: 34, h: 38, c: '#FFF0DC', draw: k => P('M0 -36 Q15 -24 15 -13 Q15 0 0 0 Q-15 0 -15 -13 Q-15 -24 0 -36 Z', k.c) + Ln('M-7 -14 Q-7 -21 -3 -25', '#fff', 3.5) },
+  toast: { name: 'Toast', in: 'k', kind: 'food', w: 42, h: 42, c: '#E8B06A', draw: k => P('M-17 0 V-22 Q-24 -36 -10 -39 H10 Q24 -36 17 -22 V0 Z', k.c) + F('M-12 -5 V-24 Q-15 -33 -7 -34 H7 Q15 -33 12 -24 V-5 Z', k.ll) + HR(-6, -23, 12, 10, 2, '#ffe066', 0) },
+  sandwich: { name: 'Sandwich', in: 'k', kind: 'food', w: 58, h: 36, c: '#E8B06A', draw: k => HR(-27, -10, 54, 10, 4, k.c) + P(`M-28 -16 H28 V-10${scallop(-28, 28, -10, 6, 7)} Z`, '#7bd66a') + HR(-26, -20, 52, 6, 2, '#ff8fa8') + P('M-27 -20 Q-27 -36 0 -36 Q27 -36 27 -20 Z', k.c) },
+  pizza: { name: 'Pizza', in: 'k', kind: 'food', w: 54, h: 46, c: '#FFD36E', draw: k => P('M0 0 L-24 -34 Q0 -48 24 -34 Z', k.c) + P('M-26 -33 Q0 -49 26 -33 L22 -28 Q0 -41 -22 -28 Z', '#d9914a') + C(-7, -26, 5, '#ff5a5f', 0) + C(8, -24, 5, '#ff5a5f', 0) + C(0, -12, 4, '#ff5a5f', 0) },
+  pancakes: { name: 'Pancakes', in: 'k', kind: 'food', w: 62, h: 42, c: '#E8A85C', draw: k => E(0, -3, 30, 5, '#fff') + [0, 1, 2].map(i => HR(-23, -13 - i * 8, 46, 10, 5, k.c)).join('') + P('M-18 -30 Q0 -36 18 -30 Q20 -20 14 -18 Q12 -26 6 -24 Q2 -12 -4 -24 Q-16 -20 -18 -30 Z', '#b86a2c') + HR(-6, -38, 12, 8, 2, '#ffe066') },
+  cookie: { name: 'Cookie', in: 'k', kind: 'food', w: 40, h: 40, c: '#D9914A', draw: k => C(0, -19, 18, k.c) + [[-7, -25], [6, -26], [0, -17], [-8, -12], [8, -12]].map(([x, y]) => C(x, y, 2.8, '#6b3f22', 0)).join('') },
+  cupcake: { name: 'Cupcake', in: 'k', kind: 'food', w: 42, h: 48, c: '#FF9ECF', draw: k => P('M-15 -20 H15 L11 0 H-11 Z', '#5bc0f8') + Ln('M-5 -18 L-4 -2 M5 -18 L4 -2', '#fff', 2.5) + P('M-19 -20 Q-21 -32 -9 -32 Q-7 -43 3 -42 Q12 -40 10 -32 Q21 -32 19 -20 Z', k.c) + C(2, -43, 4, '#ff4f5f') + [[-9, -26, '#fff'], [2, -32, '#ffd84d'], [10, -25, '#5bc0f8']].map(([x, y, c]) => C(x, y, 1.9, c, 0)).join('') },
+  donut: { name: 'Donut', in: 'k', kind: 'food', w: 44, h: 42, c: '#FF7EB6', draw: k => C(0, -20, 19, '#e8b06a') + C(0, -21, 16, k.c, 0) + C(0, -20, 6, '#fff3e0') + [[-9, -28, '#fff'], [4, -33, '#ffd84d'], [11, -22, '#5bc0f8'], [-11, -16, '#7bd66a'], [4, -9, '#fff']].map(([x, y, c]) => HR(x - 3, y - 1.3, 6, 2.8, 1.4, c, 0)).join('') },
+  icecream: { name: 'Ice cream', in: 'k', kind: 'food', w: 38, h: 60, c: '#FF9ECF', draw: k => P('M-13 -28 H13 L0 0 Z', '#e8a85c') + Ln('M-8 -25 L4 -11 M6 -26 L-4 -12', '#c07f3c', 2) + C(0, -40, 15, k.c) + P('M-16 -36 Q-12 -22 -6 -30 Q-2 -20 4 -29 Q10 -21 16 -36 Z', k.c) + C(2, -56, 4.5, '#ff4f5f') },
+  popcorn: { name: 'Popcorn', in: 'k', kind: 'food', w: 46, h: 54, c: '#FF5A5F', draw: k => [[-12, -38, 8], [0, -44, 9], [12, -38, 8], [-5, -34, 8], [7, -34, 8]].map(([x, y, r]) => C(x, y, r, '#fff6d6')).join('') + P('M-18 -34 H18 L13 0 H-13 Z', '#fff') + F('M-12 -33 H-5 L-3 -1 H-8 Z M5 -33 H12 L8 -1 H3 Z', k.c) },
+  milk: { name: 'Milk', in: 'k', kind: 'food', w: 34, h: 58, c: '#FFFFFF', draw: k => P('M-15 -40 L-9 -54 H9 L15 -40 Z', '#5bc0f8') + HR(-15, -40, 30, 40, 3, k.c) + F('M-13 -14 Q-6 -20 0 -14 T13 -14 V-2 H-13 Z', '#5bc0f8') + F(heart(0, -27, 6), '#ff7eb6') },
+  juice: { name: 'Juice', in: 'k', kind: 'food', w: 32, h: 50, c: '#FF9F43', draw: k => Ln('M4 -36 L10 -52', '#ff4f9a', 4) + P('M-13 -36 H13 L10 0 H-10 Z', '#f2fbff') + F('M-11 -28 H11 L8.5 -3 H-8.5 Z', k.c) + C(-12, -36, 6, '#ffd84d') },
+
+  /* ================= BEDROOM — furniture ================= */
+  bed: { name: 'Bed', in: 'b', kind: 'big', w: 228, h: 194, c: '#FF9ECF', act: 'wig', cls: 'h-boing', snd: 'boing', seat: { x: 0, y: -92, m: 'tuck' }, surf: [[-96, -56, -84], [56, 96, -84]], draw: k => bedBack(k), front: (k, on, u) => bedFront(k, u) },
+  princessbed: { name: 'Princess bed', in: 'b', kind: 'big', w: 250, h: 312, c: '#CDB4FF', act: 'wig', cls: 'h-boing', snd: 'magic', seat: { x: 0, y: -92, m: 'tuck' }, surf: [[-96, -56, -84], [56, 96, -84]],
+    draw: k => F('M-108 -290 H108 V-60 H-108 Z', k.ll, .75) + bedBack(k), front: (k, on, u) => bedFront(k, u) + HS(HR(108, -296, 12, 296, 6, k.d) + P('M110 -288 L70 -288 Q84 -190 108 -150 Z', k.l) + C(114, -300, 8, '#ffd84d') + bowAt(110, -152, 6, '#ff7eb6')) + P(`M-120 -296 H120 V-274${scallop(-120, 120, -274, 8, 18)} Z`, k.c) + P('M-26 -296 L-30 -316 L-14 -306 L0 -324 L14 -306 L30 -316 L26 -296 Z', '#ffd23f') },
+  nightstand: { name: 'Nightstand', in: 'b', kind: 'big', w: 80, h: 92, c: '#FFFFFF', act: 'toggle', snd: 'drawer', surf: [[-38, 38, -90]], draw: (k, on) => HS(HR(22, -14, 11, 14, 3, k.d)) + HR(-36, -84, 72, 72, 9, k.c) + (on ? HR(-26, -76, 52, 16, 3, DARK) + HR(-14, -76, 26, 9, 2, '#ff7eb6') : '') + [0, 1].map(i => { const o = on && !i ? 11 : 0; return HR(-28, -76 + i * 31 + o, 56, 25, 6, k.l) + P(heart(0, -63 + i * 31 + o, 5), '#ff9ecf'); }).join('') + HR(-41, -92, 82, 12, 6, k.c) },
+  dresser: { name: 'Dresser', in: 'b', kind: 'big', w: 170, h: 132, c: '#A8DEFF', act: 'toggle', snd: 'drawer', surf: [[-80, 80, -130]], draw: (k, on) => HS(HR(56, -14, 14, 14, 4, k.d)) + HR(-80, -124, 160, 114, 12, k.c) + (on ? HR(-72, -116, 68, 20, 4, DARK) + E(-52, -112, 14, 8, '#ff9ecf') + E(-24, -112, 14, 8, '#ffd84d') : '') + [0, 1, 2].map(r => HS('') + [-72, 4].map((x, i) => { const o = on && !r && !i ? 14 : 0; return HR(x, -115 + r * 34 + o, 68, 29, 7, k.l) + knob(x + 34, -100 + r * 34 + o); }).join('')).join('') + HR(-86, -132, 172, 13, 6, k.c) },
+  wardrobe: { name: 'Closet', in: 'b', kind: 'big', w: 160, h: 276, c: '#FFB3DA', act: 'toggle', snd: 'door', surf: [[-72, 72, -272]], draw: (k, on) => HS(HR(52, -12, 16, 12, 4, k.dd)) + HR(-76, -266, 152, 256, 14, k.c) + HR(-82, -276, 164, 16, 8, k.l) + (on
+      ? HR(-66, -250, 132, 230, 8, '#7a5a86') + Ln('M-64 -228 H64', STEELD, 6) + [[-42, '#ffd84d'], [-14, '#5bc0f8'], [14, '#ff5a8f'], [42, '#7bd66a']].map(([x, c]) => Ln(`M${x} -228 v10`, STEELD, 3) + P(`M${x - 8} -218 H${x + 8} L${x + 15} -130 H${x - 15} Z`, c) + F(star(x, -168, 6, 2.6), '#fff')).join('') + E(-34, -30, 15, 8, '#ff7eb6') + E(4, -30, 15, 8, '#a66cff') + E(42, -30, 15, 8, '#ffd84d') + HS(P('M76 -262 L104 -248 V-2 L76 -14 Z', k.l))
+      : HS(HR(4, -250, 64, 230, 9, k.l) + HR(13, -238, 46, 92, 7, k.ll) + knob(13, -124, '#ffd84d', 5)) + P(heart(-36, -190, 10), k.c) + P(heart(36, -190, 10), k.c)) },
+  vanity: { name: 'Dressing table', in: 'b', kind: 'big', w: 150, h: 230, c: '#FF9ECF', act: 'toggle', snd: 'magic', surf: [[-68, 68, -108]], draw: (k, on) => E(0, -172, 52, 58, k.c) + E(0, -172, 42, 48, '#dff3ff') + Ln('M-22 -186 L-6 -206 M-20 -166 L8 -200', '#fff', 5, 'opacity=".9"') + (on ? [...Array(10)].map((_, i) => { const a = Math.PI * 2 * i / 10; return C((Math.cos(a) * 47).toFixed(1), (-172 + Math.sin(a) * 53).toFixed(1), 6.5, '#fff6c4', 0, 'stroke="#ffd84d" stroke-width="2.5"'); }).join('') : '') + bowAt(0, -228, 9, k.d) + HS(HR(52, -100, 12, 100, 5, k.d)) + HR(-68, -104, 136, 36, 8, k.c) + HS(HR(6, -97, 54, 22, 6, k.l) + knob(33, -86)) + HR(-74, -112, 148, 12, 6, '#fff') },
+  desk: { name: 'Desk', in: 'b', kind: 'big', w: 176, h: 112, c: '#7BD66A', act: 'toggle', snd: 'drawer', surf: [[-82, 82, -110]], draw: (k, on) => HR(-78, -102, 13, 102, 5, WOODD) + HR(16, -102, 62, 98, 8, k.c) + [0, 1, 2].map(i => HR(23 + (on && !i ? 6 : 0), -94 + i * 30, 48, 24, 6, k.l) + knob(47 + (on && !i ? 6 : 0), -82 + i * 30)).join('') + HR(-86, -112, 172, 14, 6, WOOD) },
+  bookshelf: { name: 'Bookshelf', in: 'b', kind: 'big', w: 130, h: 236, c: '#FFD36E', act: 'give', gives: ['books'], snd: 'pop', surf: [[-58, 58, -234], [-52, 52, -84]], draw: k => { let s = HR(-62, -234, 124, 230, 9, k.c) + HR(-53, -225, 106, 212, 5, k.dd); const cols = ['#ff7eb6', '#5bc0f8', '#7bd66a', '#a66cff', '#ff9f43', '#fff']; [[-160, 0], [-14, 1]].forEach(([y, r]) => { let x = -50; for (let i = 0; i < 7 && x < 34; i++) { const w = 11 + (i * 5 + r * 3) % 7, h = 40 + (i * 11 + r * 7) % 16; s += HR(x, y - h, w, h, 2, cols[(i + r * 2) % 6]) + Ln(`M${x + 3} ${y - h + 10} h${w - 6}`, '#fff', 2.5, 'opacity=".8"'); x += w + 1; } }); return s + Ln('M-53 -158 H53 M-53 -84 H53 M-53 -12 H53', k.c, 8) + HT(38, -162, .42, HOUSE.teddy.draw(cs('#C98E5A'))); } },
+  toybox: { name: 'Toy box', in: 'b', kind: 'big', w: 128, h: 106, c: '#5BC0F8', act: 'give', gives: ['ball', 'blocks', 'teddy', 'car', 'duck'], snd: 'lid', draw: (k, on) => (on ? HT(0, -74, 1, HR(-62, -46, 124, 24, 9, k.l)) : '') + HT(-32, -56, .55, HOUSE.teddy.draw(cs('#C98E5A'))) + C(4, -66, 17, '#ffd84d') + Ln('M-10 -72 Q4 -62 19 -72', '#ff5a5f', 4) + HT(38, -58, 1, P(star(0, -10, 17, 8), '#ff7eb6')) + HR(-60, -62, 120, 60, 10, k.c) + P(star(0, -30, 18, 8.5), '#ffd84d') + HS(HR(36, -40, 12, 8, 4, k.dd)) },
+  beanbag: { name: 'Bean bag', in: 'b', kind: 'big', w: 136, h: 104, c: '#A66CFF', act: 'wig', cls: 'h-boing', snd: 'squish', seat: { x: 0, y: -46, m: 'sit' }, draw: k => P('M-60 -20 Q-60 -98 0 -102 Q60 -98 60 -20 Z', k.c) + Ln('M-20 -92 Q0 -80 20 -92', k.d, 3), front: k => P('M-66 -22 Q-70 -52 -36 -54 Q0 -42 36 -54 Q70 -52 66 -22 Q62 0 0 0 Q-62 0 -66 -22 Z', k.c) + Ln('M-46 -30 Q-44 -42 -30 -44', '#fff', 5, 'opacity=".45"') },
+  tent: { name: 'Play tent', in: 'b', kind: 'big', w: 210, h: 262, c: '#FF7EB6', act: 'toggle', snd: 'magic', glow: [0, -80, 100], seat: { x: 0, y: -40, m: 'sit' }, draw: (k, on, u) => Ln('M-14 -258 L8 -226 M14 -258 L-8 -226', WOODD, 7) + patch(u, 'M0 -240 L100 -4 H-100 Z', '#fff', [-3, -2, -1, 0, 1, 2].map(i => F(`M0 -244 L${i * 36} 0 H${i * 36 + 18} Z`, k.l)).join('')) + P('M0 -186 L54 -4 H-54 Z', on ? '#ffe9a8' : '#6b4f7e') + (on ? [[-10, -120], [12, -90], [-22, -60], [26, -44]].map(([x, y]) => F(star(x, y, 7, 3), '#fff')).join('') : ''), front: k => HS(P('M0 -190 Q26 -120 40 -70 L58 -4 L76 -4 L6 -200 Z', k.c) + bowAt(46, -72, 6, '#ffd84d')) + P(star(0, -206, 13, 6), '#ffd84d') + E(0, -8, 50, 9, k.d) },
+  dollhouse: { name: 'Dollhouse', in: 'b', kind: 'big', w: 130, h: 160, c: '#FFFFFF', act: 'toggle', snd: 'magic', draw: (k, on) => HR(-52, -100, 104, 98, 5, k.c) + P('M-64 -98 L0 -158 L64 -98 Z', '#ff7eb6') + F(heart(0, -118, 9), '#fff') + [[-42, -90], [8, -90], [-42, -46]].map(([x, y]) => HR(x, y, 34, 34, 4, on ? '#ffe28a' : '#a8deff') + Ln(`M${x + 17} ${y} v34 M${x} ${y + 17} h34`, '#fff', 3)).join('') + HR(10, -46, 30, 44, 6, '#a66cff') + knob(34, -24, '#ffd84d', 2.8) },
+  rockinghorse: { name: 'Rocking horse', in: 'b', kind: 'big', w: 156, h: 146, c: '#F2C27A', act: 'pulse', ms: 2200, cls: 'h-rock', snd: 'gallop', seat: { x: 6, y: -76, m: 'sit', noLegs: 1 }, draw: k => Ln('M54 -74 Q80 -68 72 -38', '#ff7eb6', 11), front: k => Ln('M-34 -48 L-44 -12 M30 -48 L42 -12', OL, 17) + Ln('M-34 -48 L-44 -12 M30 -48 L42 -12', k.c, 11) + P('M-62 -76 Q-84 -84 -84 -98 Q-80 -112 -60 -114 L-54 -134 L-44 -116 Q-28 -102 -30 -84 L46 -84 Q62 -78 56 -54 Q50 -40 30 -42 H-28 Q-48 -44 -48 -66 Z', k.c) + Ln('M-44 -122 Q-22 -110 -24 -84', '#ff7eb6', 11) + C(-62, -100, 3.6, OL, 0) + E(-60, -90, 6, 3.5, '#ff9fb6', 0) + HR(-14, -90, 46, 20, 8, '#5bc0f8') + Ln('M-72 -14 Q0 14 72 -14', OL, 13) + Ln('M-72 -14 Q0 14 72 -14', '#ff5a5f', 7) },
+  floorlamp: { name: 'Tall lamp', in: 'b', kind: 'big', w: 80, h: 226, c: '#FFD93D', act: 'toggle', snd: 'click', glow: [0, -186, 150], draw: (k, on) => E(0, -6, 26, 7, k.dd) + HR(-4, -166, 8, 160, 4, '#fff') + P('M-22 -222 H22 L38 -162 H-38 Z', on ? '#fff3b0' : k.c) + Ln('M-33 -168 H33', on ? '#ffd84d' : k.d, 4) },
+  easel: { name: 'Art easel', in: 'b', kind: 'big', w: 112, h: 176, c: '#FF9F43', act: 'toggle', snd: 'pop', draw: (k, on) => Ln('M-36 -150 L-50 0 M36 -150 L50 0', OL, 13) + Ln('M-36 -150 L-50 0 M36 -150 L50 0', WOOD, 7) + HR(-48, -170, 96, 98, 7, k.c) + HR(-40, -162, 80, 82, 3, '#fff') + (on ? C(22, -144, 10, '#ffd84d', 0) + F('M-40 -100 Q-10 -122 40 -98 V-80 H-40 Z', '#7bd66a') + HR(-24, -124, 26, 22, 1, '#ff7eb6', 0) + F('M-28 -124 L-11 -140 L6 -124 Z', '#a66cff') : RAINBOW.slice(0, 5).map((c, i) => `<path d="M${-28 + i * 5} -92 A ${28 - i * 5} ${28 - i * 5} 0 0 1 ${28 - i * 5} -92" fill="none" stroke="${c}" stroke-width="5"/>`).join('')) + HR(-52, -72, 104, 10, 4, WOOD) + [[-30, '#ff5a5f'], [-10, '#5bc0f8'], [10, '#ffd84d'], [30, '#7bd66a']].map(([x, c]) => HR(x - 6, -82, 12, 12, 3, c)).join('') },
+
+  /* ================= BEDROOM — little things ================= */
+  lamp: { name: 'Lamp', in: 'b', kind: 'small', w: 54, h: 76, c: '#FF7EB6', act: 'toggle', snd: 'click', glow: [0, -52, 120], draw: (k, on) => P('M-9 -32 Q-20 -10 -12 0 H12 Q20 -10 9 -32 Z', '#fff') + F(heart(0, -14, 6), k.c) + P('M-15 -74 H15 L27 -32 H-27 Z', on ? '#fff3b0' : k.c) + Ln('M-22 -38 H22', on ? '#ffd84d' : k.d, 3.5) },
+  teddy: { name: 'Teddy bear', in: 'b', kind: 'small', w: 62, h: 86, c: '#C98E5A', act: 'wig', cls: 'h-boing', snd: 'squeak', draw: k => HS(E(18, -7, 12, 9, k.c) + E(23, -32, 8, 13, k.c, 1, 'transform="rotate(-24 23 -32)"') + C(17, -78, 9, k.c) + C(17, -78, 4.5, k.l, 0)) + E(0, -24, 21, 23, k.c) + E(0, -22, 12, 14, k.l, 0) + C(0, -60, 23, k.c) + E(0, -53, 10, 8, k.ll, 0) + HS(C(9, -63, 3, OL, 0)) + E(0, -57, 4, 3, OL, 0) + Ln('M-4 -50 Q0 -46 4 -50', OL, 2) + bowAt(0, -38, 6, '#ff5a8f') },
+  alarm: { name: 'Alarm clock', in: 'b', kind: 'small', w: 52, h: 56, c: '#5BC0F8', act: 'pulse', ms: 1500, cls: 'h-shake', snd: 'ring', draw: k => HS(Ln('M12 -6 L18 0', OL, 6) + C(13, -46, 8, k.c)) + C(0, -26, 22, k.c) + C(0, -26, 16, '#fff') + Ln('M0 -26 V-36 M0 -26 H8', OL, 3) + C(0, -26, 2.4, '#ff4f9a', 0) },
+  books: { name: 'Books', in: 'b', kind: 'small', w: 68, h: 42, c: '#A66CFF', act: 'say', lines: ['Once upon a time!', 'Read me a story!', 'The end!'], snd: 'sweep', draw: k => HR(-32, -13, 64, 13, 3, k.c) + HR(-26, -26, 56, 13, 3, '#ffd84d') + HR(-30, -39, 54, 13, 3, '#ff7eb6') + Ln('M-22 -7 H10 M-16 -20 H8 M-20 -33 H4', '#fff', 3) },
+  blocks: { name: 'Blocks', in: 'b', kind: 'small', w: 72, h: 62, c: '#FF5A5F', act: 'wig', snd: 'knock', draw: k => HR(-33, -30, 31, 30, 5, k.c) + HR(2, -30, 31, 30, 5, '#5bc0f8') + HR(-16, -60, 31, 30, 5, '#ffd84d') + F(star(-17.5, -15, 9, 4), '#fff') + F(heart(17.5, -16, 8), '#fff') + C(-.5, -45, 7, '#fff', 0) },
+  ball: { name: 'Ball', in: 'b', kind: 'small', w: 52, h: 52, c: '#FF5A5F', act: 'pulse', ms: 1000, cls: 'h-bounce', snd: 'boing', draw: (k, on, u) => clip(u, 'M-24 -25 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0 Z', C(0, -25, 24, '#fff', 0) + F('M0 -25 L-30 -44 L-10 -60 Z M0 -25 L30 -44 L36 -14 Z M0 -25 L-26 8 L10 14 Z', k.c) + F('M0 -25 L-10 -60 L30 -44 Z', '#ffd84d') + F('M0 -25 L36 -14 L10 14 Z', '#5bc0f8')) + C(0, -25, 24, 'none') + C(0, -25, 5, '#fff') },
+  car: { name: 'Toy car', in: 'b', kind: 'small', w: 74, h: 44, c: '#FF5A5F', act: 'pulse', ms: 1300, cls: 'h-drive', snd: 'beep', draw: k => P('M-34 -12 V-22 Q-34 -26 -28 -26 L-20 -40 H12 L22 -26 Q34 -26 34 -18 V-12 Z', k.c) + P('M-14 -27 L-9 -36 H0 V-27 Z M5 -36 H10 L15 -27 H5 Z', '#dff3ff') + HS(C(18, -9, 9, DARK) + C(18, -9, 3.5, '#fff', 0)) + C(32, -20, 3, '#ffe066', 0) },
+  globe: { name: 'Globe', in: 'b', kind: 'small', w: 56, h: 74, c: '#5BC0F8', act: 'pulse', ms: 1500, cls: 'h-spinx', snd: 'whee', draw: k => E(0, -5, 20, 6, WOOD) + HR(-3, -18, 6, 14, 2, WOODD) + Ln('M-6 -72 Q30 -64 26 -36 Q20 -14 -4 -16', WOODD, 5) + C(0, -43, 23, k.c) + F('M-16 -52 Q-6 -62 2 -54 Q0 -44 -8 -44 Q-16 -42 -16 -52 Z M4 -38 Q16 -46 19 -34 Q12 -24 4 -28 Z', '#7bd66a') },
+  musicbox: { name: 'Music box', in: 'b', kind: 'small', w: 66, h: 72, c: '#FFB3DA', act: 'pulse', ms: 3400, snd: 'lullaby', draw: (k, on) => (on ? P('M-30 -34 L-24 -66 H24 L30 -34 Z', k.l) + `<g class="h-spinx">` + C(0, -58, 6, '#f9d2b9') + P('M-14 -40 L0 -53 L14 -40 Z', '#a66cff') + Ln('M0 -40 V-33', '#f9d2b9', 3.5) + `</g>` : HR(-32, -44, 64, 12, 5, k.l)) + HR(-31, -34, 62, 32, 6, k.c) + P(heart(0, -18, 8), '#ffd84d') },
+  piggy: { name: 'Piggy bank', in: 'b', kind: 'small', w: 66, h: 52, c: '#FF9ECF', act: 'wig', snd: 'coin', draw: k => Ln('M-28 -26 q-8 -4 -4 -12', k.d, 4) + HR(-18, -10, 10, 10, 3, k.d) + HR(8, -10, 10, 10, 3, k.d) + E(0, -26, 28, 21, k.c) + P('M10 -44 L14 -54 L22 -40 Z', k.c) + E(26, -24, 8, 9, k.l) + C(24, -24, 1.8, OL, 0) + C(29, -24, 1.8, OL, 0) + C(14, -32, 2.6, OL, 0) + HR(-10, -48, 14, 4, 2, DARK, 0) },
+  pillow: { name: 'Pillow', in: 'b', kind: 'small', w: 78, h: 48, c: '#FFD93D', act: 'wig', cls: 'h-boing', snd: 'squish', draw: k => P('M-36 -46 Q0 -38 36 -46 Q30 -23 36 0 Q0 -8 -36 0 Q-30 -23 -36 -46 Z', k.c) + P(star(0, -22, 13, 6), '#fff') },
+  tv: { name: 'TV', in: 'b', kind: 'small', w: 142, h: 100, c: '#4A4458', act: 'toggle', snd: 'tv', draw: (k, on, u) => HS(Ln('M20 -8 L32 0', OL, 7)) + HR(-68, -98, 136, 90, 9, k.c) + (on ? clip(u, 'M-60 -90 H60 V-16 H-60 Z', HR(-60, -90, 120, 74, 0, '#9fdcff', 0) + C(38, -72, 11, '#ffe066', 0) + F('M-60 -36 Q-20 -58 20 -36 T60 -40 V-16 H-60 Z', '#7bd66a') + `<g class="h-hopx">${C(-14, -40, 12, '#ff9ecf', 0) + HS('') + C(-23, -51, 5, '#ff9ecf', 0) + C(-5, -51, 5, '#ff9ecf', 0) + C(-18, -41, 2, OL, 0) + C(-10, -41, 2, OL, 0) + Ln('M-18 -35 Q-14 -31 -10 -35', OL, 2)}</g>`) : HR(-60, -90, 120, 74, 4, '#2b2438', 0) + Ln('M-48 -78 L-32 -78 M-48 -68 L-40 -68', '#fff', 4, 'opacity=".3"')) },
+  fan: { name: 'Fan', in: 'b', kind: 'small', w: 62, h: 82, c: '#5DE2B0', act: 'toggle', snd: 'wind', draw: (k, on) => E(0, -5, 21, 6, k.d) + HR(-4, -26, 8, 22, 3, k.d) + C(0, -52, 28, '#f2fbff') + `<g class="${on ? 'h-spin' : ''}" style="transform-origin:0 -52px">` + [0, 120, 240].map(a => `<ellipse cx="0" cy="-65" rx="8" ry="13" fill="${k.c}" transform="rotate(${a} 0 -52)"/>`).join('') + `</g>` + C(0, -52, 5, '#ffd84d') },
+
+  /* ================= BATHROOM — furniture ================= */
+  tub: { name: 'Bathtub', in: 'B', kind: 'big', w: 276, h: 170, c: '#FF9ECF', act: 'toggle', snd: 'water', seat: { x: -14, y: -94, m: 'bath' }, surf: [[-112, -72, -102], [44, 84, -102]],
+    draw: k => faucet(104, -100, 1.2).replace('<g ', '<g data-f="1" ') + E(0, -104, 128, 17, k.l) + E(0, -101, 114, 11, '#a5e1ff'),
+    front: (k, on) => (on ? pour(136, -142, 42) : '') + P('M-132 -104 Q0 -82 132 -104 L118 -36 Q110 -14 84 -14 H-84 Q-110 -14 -118 -36 Z', k.c) + Ln('M-128 -102 Q0 -80 128 -102', '#fff', 8) + Ln('M-104 -72 Q-102 -46 -92 -36', '#fff', 6, 'opacity=".5"') + HS(P('M70 -16 Q88 -14 92 0 H76 Q72 -8 66 -12 Z', '#ffd23f')) + (on ? suds([[-104, -106, 13], [-84, -114, 16], [-60, -106, 15], [-36, -100, 14], [-12, -98, 15], [12, -100, 14], [34, -106, 16], [58, -112, 15], [82, -106, 14], [104, -108, 10], [-70, -90, 9], [46, -90, 9], [-20, -84, 8]]) : '') },
+  shower: { name: 'Shower', in: 'B', kind: 'big', w: 150, h: 306, c: '#5BC0F8', act: 'toggle', snd: 'shower', seat: { x: 0, y: -16, m: 'stand' },
+    draw: (k, on, u) => patch(u, 'M-68 -300 H68 V-12 H-68 Z', '#eaf8ff', [...Array(12)].map((_, r) => Ln(`M-68 ${-276 + r * 24} H68`, '#cbe9f8', 2)).join('') + [-44, -20, 4, 28, 52].map(x => Ln(`M${x} -300 V-12`, '#cbe9f8', 2)).join('')) + Ln('M46 -160 V-274 Q46 -286 34 -286 H8', OL, 11) + Ln('M46 -160 V-274 Q46 -286 34 -286 H8', STEELD, 6) + P('M-14 -276 H26 L20 -290 H-8 Z', STEEL) + C(46, -156, 8, '#ff7eb6') + HR(-72, -16, 144, 16, 7, k.c),
+    front: (k, on) => (on ? `<g class="h-rain">` + [-28, -14, 0, 14, 28, 42].map((x, i) => Ln(`M${x} ${-268 + (i % 2) * 12} V-22`, '#6ccaf7', 4, 'stroke-dasharray="12 16" opacity=".85"')).join('') + `</g>` + suds([[-46, -18, 10], [-28, -20, 12], [20, -18, 11], [42, -20, 10]]) : '') + HR(-68, -300, 136, 288, 12, '#bfe9ff', 0, 'opacity=".22"') + Ln('M-50 -270 L-24 -296 M-50 -240 L-8 -284', '#fff', 6, 'opacity=".7"') + `<rect x="-70" y="-304" width="140" height="292" rx="14" fill="none" stroke="${OL}" stroke-width="11"/><rect x="-70" y="-304" width="140" height="292" rx="14" fill="none" stroke="${k.c}" stroke-width="6"/>` + HR(-62, -170, 8, 40, 4, '#ffd84d') },
+  toilet: { name: 'Toilet', in: 'B', kind: 'big', w: 92, h: 150, c: '#FFFFFF', act: 'pulse', ms: 1900, snd: 'flush', seat: { x: 0, y: -64, m: 'sit' }, surf: [[-36, 36, -146]],
+    draw: (k, on) => HR(-38, -138, 76, 54, 9, k.c) + HR(-42, -148, 84, 13, 6, k.c) + HR(-34, on ? -122 : -128, 16, 7, 3, '#ffd23f') + E(0, -92, 34, 26, k.d) + E(0, -92, 26, 19, k.l) + E(0, -66, 38, 13, k.c) + E(0, -65, 26, 8, WATER) + (on ? `<g class="h-wob">${Ln('M-14 -65 Q0 -72 14 -65 Q4 -59 -6 -64', '#fff', 3)}</g>` : ''),
+    front: k => P('M-38 -64 Q-36 -52 0 -52 Q36 -52 38 -64 Q36 -32 20 -24 L25 -4 Q25 0 20 0 H-20 Q-25 0 -25 -4 L-20 -24 Q-36 -32 -38 -64 Z', k.c) + Ln('M-22 -40 Q-18 -32 -12 -28', k.d, 4) },
+  bathsink: { name: 'Bathroom sink', in: 'B', kind: 'big', w: 160, h: 178, c: '#CDB4FF', act: 'toggle', snd: 'water', surf: [[-74, -46, -126], [46, 74, -126]], draw: (k, on) => cabinet(148, 118, k, door2(148, 118, k, 30)) + HR(-79, -126, 158, 13, 6, '#fff') + faucet(-12, -128, .9) + (on ? pour(13, -158, 28) : '') + P('M-42 -134 H42 Q38 -108 20 -108 H-20 Q-38 -108 -42 -134 Z', '#fff') + E(0, -134, 42, 7, on ? WATER : '#eaf3fb') },
+  washer: { name: 'Washing machine', in: 'B', kind: 'big', w: 124, h: 142, c: '#A8DEFF', act: 'pulse', ms: 3000, cls: 'h-shake', snd: 'wash', surf: [[-56, 56, -140]], draw: (k, on) => HR(-58, -140, 116, 134, 11, k.c) + HS(HR(34, -8, 14, 8, 3, DARK)) + HR(-50, -132, 100, 22, 6, k.l) + C(-36, -121, 6.5, '#ff7eb6') + HR(8, -127, 34, 12, 3, on ? '#7bf0c0' : DARK, 0) + C(0, -60, 41, '#fff') + C(0, -60, 31, on ? '#8fd8ff' : '#5d7fa0') + (on ? `<g class="h-spin" style="transform-origin:0 -60px">` + E(-11, -68, 11, 8, '#ff7eb6', 0) + E(12, -64, 11, 8, '#ffd84d', 0) + E(0, -46, 12, 8, '#7bd66a', 0) + `</g>` + suds([[-18, -40, 6], [18, -44, 7], [0, -82, 6]]) : Ln('M-18 -72 Q-14 -82 -4 -84', '#fff', 5, 'opacity=".6"')) },
+  dryer: { name: 'Clothes dryer', in: 'B', kind: 'big', w: 124, h: 142, c: '#FFD36E', act: 'pulse', ms: 3000, cls: 'h-shake', snd: 'wind', surf: [[-56, 56, -140]], draw: (k, on) => HR(-58, -140, 116, 134, 11, k.c) + HS(HR(34, -8, 14, 8, 3, DARK)) + HR(-50, -132, 100, 22, 6, k.l) + [-34, -18].map(x => C(x, -121, 5, '#fff')).join('') + HR(8, -127, 34, 12, 3, on ? '#ffb347' : DARK, 0) + HR(-40, -100, 80, 80, 18, '#fff') + HR(-31, -91, 62, 62, 14, on ? '#ffcf8a' : '#6b6378') + (on ? `<g class="h-spin" style="transform-origin:0 -60px">` + HR(-20, -76, 18, 14, 4, '#a66cff', 0) + HR(3, -66, 18, 14, 4, '#ff7eb6', 0) + HR(-14, -54, 18, 12, 4, '#fff', 0) + `</g>` : '') },
+  towelcabinet: { name: 'Towel shelf', in: 'B', kind: 'big', w: 110, h: 206, c: '#FFFFFF', act: 'give', gives: ['towel'], snd: 'sweep', surf: [[-48, 48, -204], [-46, 46, -72]], draw: k => HR(-52, -204, 104, 200, 9, k.c) + HR(-44, -196, 88, 184, 5, k.dd) + [[-138, ['#ff9ecf', '#5bc0f8', '#ffd84d']], [-12, ['#7bd66a', '#a66cff', '#ff9ecf']]].map(([y, cs3]) => cs3.map((c, i) => HR(-34, y - 14 - i * 14, 68, 14, 6, c)).join('')).join('') + Ln('M-44 -136 H44 M-44 -72 H44 M-44 -10 H44', k.c === '#FFFFFF' ? '#fff' : k.c, 7) },
+  hamper: { name: 'Laundry basket', in: 'bB', kind: 'big', w: 88, h: 112, c: '#C98E5A', act: 'toggle', snd: 'sweep', draw: (k, on) => (on ? '' : P('M-30 -76 Q-36 -98 -16 -96 Q-10 -110 6 -100 Q26 -108 28 -90 Q38 -86 32 -74 Z', '#ff9ecf') + P('M0 -76 Q2 -96 18 -92 Q32 -90 30 -76 Z', '#5bc0f8')) + P('M-38 -78 H38 L31 -4 Q31 0 26 0 H-26 Q-31 0 -31 -4 Z', k.c) + Ln('M-33 -56 H33 M-32 -36 H32 M-30 -17 H30 M-14 -74 L-11 -4 M14 -74 L11 -4', k.d, 3) + HR(-42, -84, 84, 14, 7, k.l) },
+  potty: { name: 'Little potty', in: 'B', kind: 'big', w: 80, h: 70, c: '#5DE2B0', act: 'wig', snd: 'pop', seat: { x: 0, y: -32, m: 'sit' }, draw: k => P('M-26 -30 Q-28 -68 0 -68 Q28 -68 26 -30 Z', k.c) + F(star(0, -48, 9, 4), '#fff') + E(0, -32, 34, 10, k.l) + E(0, -31, 20, 5, k.dd), front: k => P('M-34 -31 Q0 -14 34 -31 L28 -4 Q28 0 22 0 H-22 Q-28 0 -28 -4 Z', k.c) + HS(C(12, -12, 2.4, OL, 0)) + Ln('M-6 -7 Q0 -3 6 -7', OL, 2.2) },
+  stool: { name: 'Step stool', in: 'kB', kind: 'big', w: 92, h: 46, c: '#FF9F43', act: 'wig', snd: 'knock', surf: [[-40, 40, -44]], draw: k => HS(P('M22 -36 H36 L42 0 H28 Z', k.d)) + HR(-44, -46, 88, 14, 7, k.c) + F(star(0, -39, 6, 2.6), '#fff') },
+  plunger: { name: 'Plunger', in: 'B', kind: 'big', w: 50, h: 112, c: '#FF5A5F', act: 'pulse', ms: 900, cls: 'h-boing', snd: 'plunge', draw: k => HR(-4, -110, 8, 84, 4, WOOD) + P('M-22 0 Q-22 -30 0 -30 Q22 -30 22 0 Z', k.c) + Ln('M-14 -8 Q-13 -20 -4 -23', '#fff', 3.5, 'opacity=".6"') },
+  brush: { name: 'Toilet brush', in: 'B', kind: 'big', w: 40, h: 96, c: '#5BC0F8', act: 'wig', snd: 'sweep', draw: k => HR(-3.5, -94, 7, 62, 3.5, '#fff') + E(0, -32, 11, 7, '#fff') + P('M-16 -32 H16 L13 0 H-13 Z', k.c) },
+
+  /* ================= BATHROOM — little things ================= */
+  duck: { name: 'Rubber duck', in: 'B', kind: 'small', w: 54, h: 52, c: '#FFD93D', act: 'wig', cls: 'h-boing', snd: 'quack', draw: k => P('M-24 -20 Q-28 -30 -20 -26 Q-10 -22 2 -24 Q24 -26 22 -10 Q18 0 0 0 Q-22 0 -24 -20 Z', k.c) + C(8, -34, 15, k.c) + P('M20 -36 Q32 -36 31 -30 Q26 -26 19 -28 Z', '#ff9f43') + C(11, -38, 2.8, OL, 0) + Ln('M-10 -12 Q-2 -6 6 -12', k.d, 3) },
+  boat: { name: 'Toy boat', in: 'B', kind: 'small', w: 62, h: 62, c: '#FF5A5F', act: 'wig', snd: 'beep', draw: k => Ln('M0 -20 V-60', WOODD, 4) + P('M3 -58 L26 -24 H3 Z', '#fff') + P('M-3 -50 L-20 -24 H-3 Z', '#5bc0f8') + P('M-29 -20 H29 Q24 0 14 0 H-14 Q-24 0 -29 -20 Z', k.c) + C(0, -10, 4, '#fff', 0) },
+  toothbrush: { name: 'Toothbrush', in: 'B', kind: 'small', w: 44, h: 72, c: '#5BC0F8', act: 'wig', snd: 'brush', care: 'teeth', draw: k => HT(-7, -28, 1, HR(-3, -36, 6, 40, 3, '#ff7eb6') + HR(-7, -42, 7, 14, 2, '#fff'), -10) + HT(7, -28, 1, HR(-3, -34, 6, 38, 3, '#7bd66a') + HR(1, -40, 7, 14, 2, '#fff'), 10) + P('M-16 -34 H16 L13 0 H-13 Z', k.c) + F(heart(0, -17, 6), '#fff') },
+  toothpaste: { name: 'Toothpaste', in: 'B', kind: 'small', w: 34, h: 60, c: '#FF7EB6', act: 'wig', snd: 'squish', care: 'teeth', draw: k => P('M-14 -58 H14 L9 -10 H-9 Z', '#fff') + F('M-12 -46 H12 L10.5 -30 H-10.5 Z', k.c) + HR(-9, -11, 18, 11, 3, k.c) + F(star(0, -38, 5, 2.2), '#fff') },
+  soap: { name: 'Hand soap', in: 'B', kind: 'small', w: 36, h: 58, c: '#FFB3DA', act: 'pulse', ms: 1200, snd: 'squish', care: 'bubbles', draw: (k, on) => Ln('M0 -40 V-52 H-12', OL, 8) + Ln('M0 -40 V-52 H-12', '#fff', 4) + HR(-14, -40, 28, 40, 9, k.c) + E(0, -20, 8, 9, '#fff', 0) + F(heart(0, -20, 5), k.d) + (on ? suds([[-18, -46, 5], [-22, -58, 7], [-10, -66, 6]]) : '') },
+  shampoo: { name: 'Shampoo', in: 'B', kind: 'small', w: 38, h: 66, c: '#A66CFF', act: 'pulse', ms: 1200, snd: 'squish', care: 'bubbles', draw: (k, on) => HR(-9, -64, 18, 13, 4, '#ffd84d') + HR(-16, -52, 32, 52, 10, k.c) + HR(-10, -36, 20, 22, 6, '#fff', 0) + F(star(0, -25, 7, 3), k.c) + (on ? suds([[-12, -70, 6], [6, -76, 8], [18, -66, 5]]) : '') },
+  hairdryer: { name: 'Hair dryer', in: 'B', kind: 'small', w: 66, h: 62, c: '#FF6FB5', act: 'pulse', ms: 1300, cls: 'h-shake', snd: 'wind', care: 'wind', draw: () => HT(-31, -60, .62, TI.dryer()) },
+  hairbrush: { name: 'Hairbrush', in: 'bB', kind: 'small', w: 74, h: 30, c: '#A66CFF', act: 'wig', snd: 'brush', care: 'brush', draw: k => HR(2, -17, 34, 9, 4.5, k.c) + Ln('M-28 -10 V-1 M-20 -8 V0 M-12 -8 V0 M-4 -10 V-1', DARK, 3) + E(-15, -16, 21, 10, k.c) + F(heart(-15, -17, 5), '#fff') },
+  tissues: { name: 'Tissues', in: 'bB', kind: 'small', w: 60, h: 54, c: '#5DE2B0', act: 'wig', snd: 'sweep', draw: k => P('M-14 -28 Q-18 -50 -4 -42 Q4 -58 10 -42 Q20 -44 14 -28 Z', '#fff') + HR(-28, -30, 56, 30, 7, k.c) + [-16, 0, 16].map(x => flower(x, -14, 3.4, '#fff', '#ffd84d', 0)).join('') },
+  tprolls: { name: 'Toilet paper', in: 'B', kind: 'small', w: 70, h: 56, c: '#FFFFFF', act: 'wig', cls: 'h-boing', snd: 'pop', draw: k => { const r = (x, y) => HR(x - 15, y - 26, 30, 26, 5, k.c) + E(x, y - 25, 15, 5, k.c) + E(x, y - 25, 5, 2, WOODD, 0); return r(-16, 0) + r(16, 0) + r(0, -25); } },
+  scale: { name: 'Bathroom scale', in: 'B', kind: 'small', w: 76, h: 24, c: '#5DE2B0', act: 'pulse', ms: 1200, snd: 'ding', draw: (k, on) => HR(-36, -20, 72, 18, 8, k.c) + HR(-14, -17, 28, 11, 5, '#fff') + Ln(`M0 -7 L${on ? 8 : -6} -14`, '#ff4f9a', 2.5) },
+  sponge: { name: 'Sponge', in: 'kB', kind: 'small', w: 50, h: 30, c: '#FFE066', act: 'wig', snd: 'squish', care: 'bubbles', draw: k => HR(-24, -26, 48, 26, 8, k.c) + [[-12, -16, 3], [2, -9, 3.5], [12, -18, 2.6], [-6, -6, 2.4]].map(([x, y, r]) => C(x, y, r, k.d, 0)).join('') },
+  towel: { name: 'Towel', in: 'B', kind: 'small', w: 66, h: 34, c: '#FF9ECF', act: 'wig', snd: 'sweep', care: 'wind', draw: k => HR(-31, -16, 62, 16, 7, k.c) + HR(-31, -32, 62, 17, 7, k.l) + Ln('M-22 -24 H22 M-22 -8 H22', '#fff', 3) },
+
+  /* ================= WALLS ================= */
+  window: { name: 'Window', in: 'kbB', kind: 'wall', w: 176, h: 156, c: '#FF9ECF', act: 'toggle', snd: 'whee', draw: (k, on, u) => HR(-72, -146, 144, 134, 9, '#fff') + clip(u, 'M-62 -136 H62 V-22 H-62 Z', HR(-62, -136, 124, 114, 0, on ? '#2d2a66' : '#a8e0ff', 0) + (on ? C(28, -106, 15, '#fff6c4', 0) + C(35, -111, 13, '#2d2a66', 0) + [[-40, -118], [-14, -96], [-44, -74], [8, -66], [44, -72]].map(([x, y]) => F(star(x, y, 5, 2), '#fff')).join('') : C(34, -110, 14, '#ffe066', 0) + HT(-46, -98, .5, cloud(0, 0, 1))) + F('M-62 -44 Q-20 -64 20 -44 T62 -48 V-22 H-62 Z', on ? '#3f5f7a' : '#8fd47f')) + Ln('M0 -138 V-20 M-64 -80 H64', '#fff', 6) + HR(-78, -20, 156, 12, 5, '#fff') + HS(P('M26 -146 H84 V-18 Q68 -24 66 -50 Q64 -104 26 -146 Z', k.c)) + HR(-88, -154, 176, 10, 5, WOOD) },
+  clock: { name: 'Clock', in: 'kbB', kind: 'wall', w: 74, h: 74, c: '#5BC0F8', act: 'pulse', ms: 1400, snd: 'tick', draw: (k, on) => C(0, -37, 34, k.c) + C(0, -37, 26, '#fff') + [0, 90, 180, 270].map(a => `<circle cx="0" cy="-57" r="2.4" fill="${k.d}" transform="rotate(${a} 0 -37)"/>`).join('') + `<g class="${on ? 'h-spin' : ''}" style="transform-origin:0 -37px">${Ln('M0 -37 V-52', OL, 4)}</g>` + Ln('M0 -37 L11 -31', OL, 4) + C(0, -37, 3.4, '#ff4f9a', 0) },
+  picture: { name: 'Picture', in: 'kbB', kind: 'wall', w: 100, h: 84, c: '#FFD23F', act: 'cycle', n: 4, snd: 'pop', draw: (k, on, u, i = 0) => HR(-48, -82, 96, 80, 7, k.c) + HR(-39, -73, 78, 62, 3, '#fff') + clip(u, 'M-37 -71 H37 V-13 H-37 Z', [() => HR(-37, -71, 74, 58, 0, '#bfe9ff', 0) + RAINBOW.map((c, j) => `<path d="M${-32 + j * 4} -14 A ${32 - j * 4} ${32 - j * 4} 0 0 1 ${32 - j * 4} -14" fill="none" stroke="${c}" stroke-width="4"/>`).join(''), () => HR(-37, -71, 74, 58, 0, '#ffe3f1', 0) + F(heart(0, -42, 21), '#ff4f9a'), () => HR(-37, -71, 74, 58, 0, '#e9ddff', 0) + HT(-153, -385, .46, ART['p-kitty'].draw(cs('#FFB870'))), () => HR(-37, -71, 74, 58, 0, '#d8fbe0', 0) + Ln('M0 -13 V-38', '#4caf50', 5) + flower(0, -46, 11, '#a66cff', '#ffd84d', 0)][i % 4]()) },
+  shelf: { name: 'Wall shelf', in: 'kbB', kind: 'wall', w: 170, h: 26, c: '#D9A066', act: 'wig', snd: 'knock', surf: [[-78, 78, -24]], draw: k => HS(P('M50 -12 H62 V8 Q52 4 50 -12 Z', k.d)) + HR(-84, -25, 168, 14, 6, k.c) },
+  wallcab: { name: 'Kitchen cabinet', in: 'k', kind: 'wall', w: 176, h: 116, c: '#5DE2B0', act: 'toggle', snd: 'door', draw: (k, on) => HR(-84, -114, 168, 112, 9, k.c) + (on ? HR(-74, -104, 148, 92, 5, k.dd) + Ln('M-74 -58 H74', k.c, 6) + HT(-44, -61, .8, HOUSE.dishes.draw(cs('#FF9ECF'))) + HT(2, -61, .85, HOUSE.cup.draw(cs('#5BC0F8'))) + HT(44, -61, .85, HOUSE.cup.draw(cs('#FFD93D'))) + HR(-62, -44, 28, 32, 4, '#ffd84d') + HR(-26, -38, 26, 26, 4, '#ff7eb6') + HT(34, -12, .7, HOUSE.fruitbowl.draw(cs('#A66CFF'))) + HS(P('M84 -112 L104 -104 V-14 L84 -4 Z', k.l)) : HS(HR(5, -105, 70, 94, 8, k.l) + knob(15, -32)) + P(heart(-40, -62, 9), k.c) + P(heart(40, -62, 9), k.c)) },
+  ceiling: { name: 'Ceiling light', in: 'kbB', kind: 'wall', max: 2, top: 1, w: 96, h: 118, c: '#FFD93D', act: 'toggle', snd: 'click', draw: (k, on) => Ln('M0 -400 V-58', DARK, 4) + C(0, -10, 13, on ? '#8d86a0' : '#fff6c4') + P('M-14 -60 H14 Q18 -48 44 -18 Q0 -6 -44 -18 Q-18 -48 -14 -60 Z', k.c) + Ln('M-22 -28 Q-14 -42 -8 -48', '#fff', 4, 'opacity=".6"') },
+  lights: { name: 'Twinkle lights', in: 'kbB', kind: 'wall', w: 250, h: 62, c: '#FFFFFF', act: 'toggle', snd: 'magic', glow: [0, -36, 135], draw: (k, on) => Ln('M-122 -56 Q-61 -10 0 -42 Q61 -10 122 -56', DARK, 3) + [[-108, -44], [-82, -31], [-52, -28], [-24, -36], [0, -40], [24, -36], [52, -28], [82, -31], [108, -44]].map(([x, y], i) => `<g class="${on ? 'h-tw' : ''}" style="animation-delay:${-i * .21}s">${E(x, y + 9, 6.5, 9, on ? ['#ff5a8f', '#ffd84d', '#5bc0f8', '#7bd66a', '#a66cff'][i % 5] : k.d)}</g>`).join('') },
+  letters: { name: 'Star stickers', in: 'b', kind: 'wall', w: 110, h: 90, c: '#FFD93D', act: 'wig', snd: 'magic', draw: k => P(star(-28, -56, 24, 11), k.c) + P(star(28, -32, 19, 9), k.l) + P(star(26, -76, 11, 5), k.c) + F('M-28 -20 a14 14 0 1 0 16 12 a11 11 0 1 1 -16 -12 Z', k.d) },
+  mirror: { name: 'Mirror', in: 'bB', kind: 'wall', w: 124, h: 144, c: '#A66CFF', act: 'pulse', ms: 1600, snd: 'magic', draw: (k, on) => E(0, -72, 58, 70, k.c) + E(0, -72, 47, 59, '#dff3ff') + Ln('M-24 -84 L-6 -110 M-24 -62 L10 -108', '#fff', 6, 'opacity=".9"') + (on ? [[-20, -40], [22, -70], [6, -100], [-30, -90], [26, -36]].map(([x, y], i) => F(star(x, y, 8, 3.4), i % 2 ? '#ffd84d' : '#ff9ecf')).join('') : '') },
+  medicine: { name: 'Bathroom cabinet', in: 'B', kind: 'wall', w: 116, h: 112, c: '#FFFFFF', act: 'toggle', snd: 'door', draw: (k, on) => HR(-46, -110, 92, 106, 9, k.c) + (on ? HR(-38, -102, 76, 90, 5, k.dd) + Ln('M-38 -56 H38', k.c, 5) + HT(-20, -58, .62, HOUSE.toothpaste.draw(cs('#FF7EB6'))) + HT(14, -58, .62, HOUSE.shampoo.draw(cs('#5BC0F8'))) + HR(-28, -32, 34, 18, 4, '#ffd9b8') + HR(-17, -28, 12, 10, 2, '#fff', 0) + HT(24, -13, .6, HOUSE.soap.draw(cs('#7BD66A'))) + P('M-46 -108 L-66 -98 V-14 L-46 -6 Z', k.l) : HR(-38, -102, 76, 90, 7, '#dff3ff') + Ln('M-22 -66 L4 -92 M-20 -46 L18 -84', '#fff', 5) + knob(31, -56)) },
+  towelrack: { name: 'Towel rack', in: 'B', kind: 'wall', w: 126, h: 110, c: '#5BC0F8', act: 'wig', snd: 'sweep', draw: k => HR(-60, -106, 120, 9, 4, STEELD) + HS(C(60, -101, 7, STEEL)) + HR(-44, -106, 50, 92, 5, k.c) + Ln('M-42 -30 H4 M-42 -40 H4', '#fff', 4) + HR(12, -106, 36, 66, 5, '#ff9ecf') + F(heart(30, -68, 8), '#fff') },
+  tpholder: { name: 'Toilet paper holder', in: 'B', kind: 'wall', w: 62, h: 66, c: '#FFFFFF', act: 'pulse', ms: 1500, snd: 'roll', draw: (k, on) => HR(-26, -64, 52, 10, 5, STEELD) + HR(-19, -58, 38, 30, 13, k.c) + C(0, -43, 5, WOODD, 0) + HR(-16, -42, 32, on ? 60 : 28, 2, k.c) + Ln(`M-12 ${on ? 6 : -24} H12`, k.d, 2.5, 'stroke-dasharray="3 4"') },
+
+  /* ================= RUGS & PLANTS ================= */
+  roundrug: { name: 'Round rug', in: 'kbB', kind: 'rug', w: 290, h: 84, c: '#CDB4FF', draw: k => E(0, -42, 142, 40, k.c) + E(0, -42, 112, 30, k.l) + E(0, -42, 78, 20, k.c, 0) + E(0, -42, 44, 11, '#fff', 0) },
+  heartrug: { name: 'Heart rug', in: 'b', kind: 'rug', w: 220, h: 90, c: '#FF7EB6', draw: k => `<g transform="translate(0 -47) scale(1 .46)">${P(heart(0, 0, 92), k.c)}${F(heart(0, 0, 68), k.l)}</g>` },
+  mat: { name: 'Bath mat', in: 'kB', kind: 'rug', w: 180, h: 54, c: '#5DE2B0', draw: k => P('M-74 -50 H74 L88 -6 H-88 Z', k.c) + Ln('M-66 -40 H66 L74 -16 H-74 Z', '#fff', 4) + F(heart(0, -28, 9), '#fff') + Ln('M-88 -4 v5 M-60 -4 v5 M-30 -4 v5 M0 -4 v5 M30 -4 v5 M60 -4 v5 M88 -4 v5', k.d, 4) },
+  striperug: { name: 'Rainbow rug', in: 'kb', kind: 'rug', w: 290, h: 74, c: '#FFFFFF', draw: (k, on, u) => patch(u, 'M-120 -70 H120 L142 -4 H-142 Z', k.c, RAINBOW.map((c, i) => HR(-150 + i * 50, -74, 34, 80, 0, c, 0)).join('')) },
+  plant: { name: 'Plant', in: 'kbB', kind: 'big', w: 96, h: 150, c: '#FF9F43', act: 'wig', snd: 'sweep', draw: k => ['M0 -50 Q-50 -76 -40 -116 Q-6 -100 0 -50 Z', 'M0 -50 Q50 -76 40 -116 Q6 -100 0 -50 Z', 'M0 -50 Q-26 -112 0 -148 Q26 -112 0 -50 Z'].map((d, i) => P(d, i === 2 ? '#7bd66a' : '#5cc45a')).join('') + Ln('M0 -56 V-128', '#4caf50', 3) + P('M-28 -50 H28 L20 0 H-20 Z', k.c) + HR(-32, -58, 64, 13, 5, k.l) },
+  flowers: { name: 'Flowers', in: 'kbB', kind: 'small', w: 54, h: 78, c: '#5BC0F8', act: 'wig', snd: 'magic', draw: k => Ln('M0 -30 L-14 -58 M0 -30 L14 -56 M0 -30 V-64', '#4caf50', 3.5) + flower(-15, -58, 6, '#ff9ecf', '#ffd84d') + flower(15, -56, 6, '#ffd84d', '#ff9f43') + flower(0, -67, 6.5, '#fff', '#ff7eb6') + P('M-11 -36 H11 L15 -6 Q15 0 9 0 H-9 Q-15 0 -15 -6 Z', k.c) },
+};
+
+/* ---------- wallpaper and floors (drawn far past the room edges) ---------- */
+const HP = (u, w, h, inner, x, y, H) => `<defs><pattern id="hp${u}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${inner}</pattern></defs><rect x="-900" y="${y}" width="2800" height="${H}" fill="url(#hp${u})"/>`;
+const HWALLS = {
+  plain: () => '',
+  dots: (k, u) => HP(u, 56, 56, C(14, 14, 7, k.l, 0) + C(42, 42, 7, k.l, 0), 0, -900, 1320),
+  stripes: (k, u) => HP(u, 80, 80, HR(0, 0, 40, 80, 0, k.l, 0), 0, -900, 1320),
+  hearts: (k, u) => HP(u, 84, 84, F(heart(21, 22, 12), k.l) + F(heart(63, 64, 12), k.l), 0, -900, 1320),
+  stars: (k, u) => HP(u, 90, 90, F(star(22, 24, 13, 6), k.l) + F(star(67, 69, 13, 6), k.l), 0, -900, 1320),
+  tiles: (k, u) => HP(u, 52, 52, HR(2.5, 2.5, 47, 47, 6, k.l, 0), 0, -900, 1320),
+  flowers: (k, u) => HP(u, 100, 100, flower(26, 28, 9, k.ll, k.d, 0) + flower(76, 76, 9, k.ll, k.d, 0), 0, -900, 1320),
+  clouds: (k, u) => HP(u, 190, 130, cloud(20, 46, .6, k.ll) + cloud(112, 108, .6, k.ll), 0, -900, 1320),
+  rainbow: (k, u) => RAINBOW.map((c, i) => `<path d="M${500 - 470 + i * 34} 420 A ${470 - i * 34} ${400 - i * 34} 0 0 1 ${500 + 470 - i * 34} 420" fill="none" stroke="${c}" stroke-width="34" opacity=".5"/>`).join(''),
+};
+const HFLOORS = {
+  wood: (k, u) => HP(u, 240, 88, Ln('M0 2 H240 M0 46 H240 M60 2 V46 M180 46 V90', k.d, 3), 0, 420, 420),
+  checker: (k, u) => HP(u, 112, 88, HR(0, 0, 56, 44, 0, k.l, 0) + HR(56, 44, 56, 44, 0, k.l, 0), 0, 420, 420),
+  tile: (k, u) => HP(u, 74, 56, HR(2, 2, 70, 52, 7, k.l, 0), 0, 420, 420),
+  carpet: (k, u) => HP(u, 26, 22, C(6, 6, 2.6, k.l, 0) + C(19, 17, 2.6, k.d, 0), 0, 420, 420),
+  hearts: (k, u) => HP(u, 100, 74, F(heart(25, 20, 10), k.l) + F(heart(75, 57, 10), k.l), 0, 420, 420),
+};
+
+</script>
+<script>
+/* ============================================================
    CHIBI DRESS-UP — APP
    ============================================================ */
 const PALETTE = ['#FF6FB5', '#FF4F9A', '#FF5A5F', '#FF9F43', '#FFD93D', '#7BD66A', '#5DE2B0', '#5BC0F8', '#4D7CFE', '#A66CFF', '#CDB4FF', '#FFFFFF', '#C98E5A', '#3B3346'];
@@ -1074,7 +1351,7 @@ function renderSwatches() {
     swEl.append(b);
   }
 }
-function renderAll() { renderDoll(); if (MODE === 'salon' && typeof salonRender === 'function') salonRender(); else { renderTabs(); renderGrid(); } }
+function renderAll() { renderDoll(); if (MODE === 'house') House.render(); else if (MODE === 'salon' && typeof salonRender === 'function') salonRender(); else { renderTabs(); renderGrid(); } }
 
 /* ---------- interactions ---------- */
 let lastTap = { id: null, t: 0 };
@@ -1315,10 +1592,10 @@ logo.addEventListener('click', e => {
 /* ---------- buttons ---------- */
 const bUndo = $('#bUndo'), bDice = $('#bDice'), bShow = $('#bShow'), bSound = $('#bSound'), bTrash = $('#bTrash'), bHome = $('#bHome');
 bUndo.innerHTML = ICONS.undo; bDice.innerHTML = ICONS.dice; bShow.innerHTML = ICONS.star; bTrash.innerHTML = ICONS.trash; bHome.innerHTML = ICONS.home;
-bTrash.addEventListener('click', () => (MODE === 'salon' && typeof salonTrash === 'function') ? salonTrash(bTrash) : trashReset(bTrash));
+bTrash.addEventListener('click', () => MODE === 'house' ? House.clearRoom(bTrash) : MODE === 'salon' ? salonTrash(bTrash) : trashReset(bTrash));
 function paintSound() { bSound.innerHTML = state.sound ? ICONS.soundOn : ICONS.soundOff; bSound.style.background = state.sound ? '#8fd3ff' : '#c9c3d6'; }
 bUndo.addEventListener('click', () => undo(bUndo));
-bDice.addEventListener('click', () => surprise(bDice));
+bDice.addEventListener('click', () => MODE === 'house' ? House.surpriseRoom(bDice) : surprise(bDice));
 bShow.addEventListener('click', e => { e.stopPropagation(); showOff(); });
 bSound.addEventListener('click', () => { state.sound = !state.sound; if (!state.sound) { music.stop(); try { speechSynthesis.cancel(); } catch (e) { } } paintSound(); save(); tone(880, .1, { type: 'triangle', vol: .1 }); });
 
@@ -1342,6 +1619,448 @@ try {
     if (hot.ready) hot.ready(d => { if (d && d.skin) { state = Object.assign({}, DEFAULT, d); paintSound(); renderAll(); } });
   }
 } catch (e) { }
+
+</script>
+<script>
+/* ============================================================
+   LUNA'S HOUSE — decorate a kitchen, a bedroom and a bathroom.
+   Tap a thing in the drawer to put it in the room. Drag it anywhere:
+   little things land on tables and shelves, dolls sit in seats, snacks get eaten.
+   Tap a thing in the room to use it. Saved in state.house.
+   ============================================================ */
+const House = (() => {
+  const RW = 1000, RH = 640, FLOOR = 420;
+  const ROOMS = { kitchen: { k: 'k', icon: 'stove', color: '#FFE07A', name: 'Kitchen' }, bedroom: { k: 'b', icon: 'bed', color: '#FFB3DA', name: 'Bedroom' }, bathroom: { k: 'B', icon: 'tub', color: '#9ED8F5', name: 'Bathroom' } };
+  const HTABS = [
+    { id: 'big', color: '#FFC59A', icon: { kitchen: 'fridge', bedroom: 'wardrobe', bathroom: 'toilet' } },
+    { id: 'small', color: '#C9BFFF', icon: { kitchen: 'toaster', bedroom: 'teddy', bathroom: 'duck' } },
+    { id: 'food', color: '#FFE07A', icon: 'cupcake', only: 'kitchen' },
+    { id: 'wall', color: '#A8DEFF', icon: 'window' },
+    { id: 'friends', color: '#FFB3DA' },
+    { id: 'paint', color: '#BDEBB4' },
+  ];
+  const WALLC = ['#FFE3F1', '#FFC2DC', '#E9DDFF', '#CFEAFF', '#C9F5E4', '#DDF5C8', '#FFF3C4', '#FFDCC2', '#FFFFFF', '#B9A8E0', '#7FB8E8', '#FF9ECF'];
+  const FLOORC = ['#F4CFA4', '#D9A066', '#B07A4F', '#FFC2DC', '#CDB4FF', '#A8DEFF', '#A8EBCB', '#FFE07A', '#F3EEF8', '#C9C3D6'];
+  const PETS = Object.keys(ART).filter(i => i.startsWith('p-'));
+  const CH = .46, PS = .66;
+  const svg = $('#room'), drawer = gridEl;
+  let H, drag = null, sel = null, busy = new Map(), happyN = new Set(), blinkOn = false, lastPaint = 'wall', suppressClick = false;
+
+  /* ---------- state ---------- */
+  let nn = Date.now() % 1e9;
+  const I = (id, x, y, more) => Object.assign({ n: ++nn, id, x, y }, more);
+  function starter() {
+    const table = I('table', 740, 604), counter = I('counter', 552, 474), night = I('nightstand', 76, 474), bath = I('bathsink', 660, 474), bed = I('bed', 232, 500), tub = I('tub', 190, 520);
+    return {
+      room: 'kitchen', tab: 'big', rooms: {
+        kitchen: { wall: 'dots', wallC: '#FFF3C4', floor: 'checker', floorC: '#FFC2DC', items: [I('window', 262, 268), I('clock', 552, 232), I('fridge', 82, 474), I('sink', 262, 474), I('stove', 418, 474), counter, table, I('toaster', 530, 321, { p: counter.n }), I('fruitbowl', 790, 492, { p: table.n }), I('doll', 560, 620)] },
+        bedroom: { wall: 'stars', wallC: '#E9DDFF', floor: 'wood', floorC: '#F4CFA4', items: [I('roundrug', 560, 620, { c: '#A8DEFF' }), I('window', 500, 290), I('picture', 232, 236), night, bed, I('wardrobe', 860, 476), I('lamp', 76, 384, { p: night.n }), I('doll', 560, 596), I('p-kitty', 690, 604)] },
+        bathroom: { wall: 'tiles', wallC: '#CFEAFF', floor: 'tile', floorC: '#C9F5E4'.replace('C9F5E4', 'A8EBCB'), items: [I('mirror', 660, 282), I('mat', 480, 610), I('window', 190, 262, { c: '#5BC0F8' }), tub, I('toilet', 450, 474), bath, I('duck', 252, 418, { p: tub.n }), I('soap', 720, 348, { p: bath.n }), I('doll', 600, 604)] },
+      },
+    };
+  }
+  function ensure() {
+    const h = state.house;
+    if (!h || !h.rooms || !Object.keys(ROOMS).every(r => h.rooms[r] && Array.isArray(h.rooms[r].items))) state.house = starter();
+    H = state.house;
+    for (const r in ROOMS) H.rooms[r].items = H.rooms[r].items.filter(i => def(i.id));
+  }
+  const room = () => H.rooms[H.room];
+  const items = () => room().items;
+  const get = n => items().find(i => i.n === n);
+  const kids = it => items().filter(i => i.p === it.n);
+
+  /* ---------- definitions (furniture, pets and dolls share one shape) ---------- */
+  const petDef = {};
+  function def(id) {
+    if (HOUSE[id]) return HOUSE[id];
+    if (id === 'doll' || id === 'luna') return { name: id === 'luna' ? NAME : 'My doll', kind: 'char', w: 110, h: 226, max: 1, act: 'char' };
+    if (ART[id] && id.startsWith('p-')) return petDef[id] || (petDef[id] = { name: id.slice(2), kind: 'pet', w: 64, h: 82, c: ART[id].color, max: 1, act: 'pet' });
+    return null;
+  }
+  const layer = it => ({ wall: 0, rug: 1 })[def(it.id).kind] ?? 2;
+  const loose = d => d.kind === 'small' || d.kind === 'food' || d.kind === 'pet';
+
+  /* ---------- drawing ---------- */
+  const noIds = s => s.replace(/ id="(L-[A-Za-z]+|dollBreath|dollRoot|lunaChar)"/g, '');
+  function charArt(id) { return id === 'luna' ? noIds(lunaChibi()) : noIds(dollRoot.innerHTML); }
+  // doll art: feet at (200,556), hips at y=388, chin at y=276
+  function drawChar(it, seat) {
+    const cls = ['hib', 'hchar', happyN.has(it.n) ? 'happy' : '', blinkOn ? 'blink' : '', seat && seat.m === 'tuck' ? 'sleep' : ''].join(' ');
+    const u = uid(), A = { sit: 392, tuck: 300, bath: 296 };
+    let g, extra = '';
+    if (!seat || seat.m === 'stand') g = `<g transform="scale(${CH}) translate(-200 -556)">${charArt(it.id)}</g>`;
+    else {
+      const cut = A[seat.m];
+      g = `<g transform="scale(${CH}) translate(-200 ${-cut + 4})"><clipPath id="k${u}"><rect x="-200" y="-200" width="800" height="${200 + cut}"/></clipPath><g clip-path="url(#k${u})">${charArt(it.id)}</g></g>`;
+      if (seat.m === 'sit' && !seat.noLegs) { const f = it.id === 'luna' ? '#A7C0E3' : 'var(--skin)', s = it.id === 'luna' ? '#FFB3CB' : '#fff'; extra = SYM(HR(2, -5, 15, 40, 7, f) + E(10, 37, 10, 7, s), 0); }
+      if (seat.m === 'tuck') extra = [[34, -92, 1], [50, -112, .75], [62, -130, .5]].map(([x, y, s], i) => `<g class="h-zz" style="animation-delay:${i * .5}s">${HT(x, y, s, Ln('M-8 -8 H8 L-8 8 H8', OL, 9) + Ln('M-8 -8 H8 L-8 8 H8', '#fff', 5))}</g>`).join('');
+    }
+    return { body: `<g class="${cls}">${g}</g>`, extra };
+  }
+  const colr = it => it.c || def(it.id).c;
+  function drawPart(it, part) {
+    const d = def(it.id), on = !!it.on !== !!busy.get(it.n), fn = d[part]; // busy flips the look while an action plays
+    return fn ? fn(cs(colr(it)), on, uid(), it.i || 0) : '';
+  }
+  function drawIt(it, atX = it.x, atY = it.y) {
+    const d = def(it.id), open = `<g class="hi" data-n="${it.n}" transform="translate(${atX.toFixed(1)} ${atY.toFixed(1)})">`;
+    if (d.kind === 'char') return open + `<ellipse cx="0" cy="-1" rx="46" ry="7" fill="${OL}" opacity=".14"/>` + drawChar(it).body + '</g>';
+    if (d.kind === 'pet') return open + `<rect x="-36" y="-80" width="72" height="82" fill="transparent"/><g class="hib"><g transform="scale(${PS}) translate(-330 -567)">${ART[it.id].draw(cs(colr(it)), uid())}</g></g></g>`;
+    let pad = '';
+    if (d.kind !== 'big' && d.kind !== 'rug') { const w = Math.max(d.w, 62), h = Math.max(Math.min(d.h, 200), 58); pad = `<rect x="${-w / 2}" y="${-(d.h + h) / 2}" width="${w}" height="${h}" fill="transparent"/>`; }
+    const run = busy.get(it.n) && d.cls ? ' ' + d.cls : '';
+    const sitter = d.seat && items().find(i => i.p === it.n && i.sit && !(drag && drag.it === i));
+    let s = open + pad + `<g class="hib${run}">` + drawPart(it, 'draw');
+    if (sitter) { const c = drawChar(sitter, d.seat); const legs = d.seat.m === 'sit' ? `<g transform="translate(${d.seat.x} ${d.seat.y + 6})">${c.extra}</g>` : ''; s += `<g data-n="${sitter.n}" transform="translate(${d.seat.x} ${d.seat.y})">${c.body}</g>` + drawPart(it, 'front') + (d.seat.m === 'sit' ? `<g data-n="${sitter.n}">${legs}</g>` : `<g transform="translate(${d.seat.x} ${d.seat.y})">${c.extra}</g>`) + (d.seat.m === 'bath' && !it.on ? suds([[-90, -102, 13], [-66, -108, 15], [-40, -98, 14], [-14, -94, 15], [12, -98, 14], [38, -106, 15], [66, -104, 14], [92, -102, 11]]) : ''); }
+    else s += drawPart(it, 'front');
+    return s + '</g></g>';
+  }
+  function withKids(it) { return drawIt(it) + kids(it).filter(k => !k.sit).map(drawIt0).join(''); }
+  const drawIt0 = i => drawIt(i);
+  function roomSvg(r, live) { // whole room as svg; live = the one being played
+    const u = uid(), w = cs(r.wallC), f = cs(r.floorC);
+    return `<rect x="-900" y="-900" width="2800" height="1330" fill="${r.wallC}"/>` + (HWALLS[r.wall] || HWALLS.plain)(w, u)
+      + `<rect x="-900" y="${FLOOR}" width="2800" height="700" fill="${r.floorC}"/>` + (HFLOORS[r.floor] || HFLOORS.wood)(f, u + 'f')
+      + `<rect x="-900" y="${FLOOR - 13}" width="2800" height="15" fill="#fff"/><rect x="-900" y="${FLOOR + 2}" width="2800" height="8" fill="${OL}" opacity=".08"/>`;
+  }
+  function order() {
+    const roots = items().filter(i => !i.p || !get(i.p)), rank = new Map(items().map((i, n) => [i, n]));
+    return roots.sort((a, b) => layer(a) - layer(b) || (layer(a) === 2 ? a.y - b.y : 0) || rank.get(a) - rank.get(b));
+  }
+  function paintRoom() { $('#rBg').innerHTML = roomSvg(room()); }
+  function paintItems() {
+    const moving = drag && drag.live ? drag.it : null;
+    $('#rItems').innerHTML = order().filter(i => i !== moving).map(i => drawIt(i) + kids(i).filter(k => !k.sit && k !== moving).map(drawIt0).join('')).join('');
+    $('#rDrag').innerHTML = moving ? withKids(moving) : '';
+    paintLight();
+  }
+  function paintLight() {
+    const dark = items().some(i => i.id === 'ceiling' && i.on);
+    const u = uid(), glows = items().filter(i => i.on && def(i.id).glow).map(i => { const [x, y, r] = def(i.id).glow; return `<circle cx="${i.x + x}" cy="${i.y + y}" r="${r * (dark ? 1.35 : 1)}" fill="url(#hg${u})"/>`; }).join('');
+    $('#rLight').innerHTML = `<defs><radialGradient id="hg${u}"><stop offset="0" stop-color="#fff3a8" stop-opacity=".75"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient></defs>` + (dark ? '<rect x="-900" y="-900" width="2800" height="2100" fill="#1d1550" opacity=".5"/>' : '') + glows;
+  }
+
+  /* ---------- drawer: tabs, colors, things ---------- */
+  const list = tab => Object.entries(HOUSE).filter(([, d]) => d.in.includes(ROOMS[H.room].k) && (tab === 'big' ? d.kind === 'big' || d.kind === 'rug' : d.kind === tab)).sort((a, b) => a[1].in.length - b[1].in.length).map(([id]) => id);
+  function thumb(id) {
+    const d = def(id);
+    if (d.kind === 'char') return `<svg viewBox="40 40 320 530">${charArt(id)}</svg>`;
+    if (d.kind === 'pet') return `<svg viewBox="276 444 116 128">${ART[id].draw(cs(d.c), uid())}</svg>`;
+    const w = d.w + 14, top = d.h + 12, m = Math.max(w, top + 6);
+    return `<svg viewBox="${-m / 2} ${-(top + m - 6) / 2} ${m} ${m}">${id === 'ceiling' ? clip('t' + uid(), 'M-60 -118 H60 V12 H-60 Z', d.draw(cs(d.c), false, uid(), 0)) : d.draw(cs(d.c), false, uid(), 0) + (d.front ? d.front(cs(d.c), false, uid(), 0) : '')}</svg>`;
+  }
+  function tabs() { return HTABS.filter(t => !t.only || t.only === H.room); }
+  function renderTabsH() {
+    if (!tabs().some(t => t.id === H.tab)) H.tab = 'big';
+    tabsEl.innerHTML = '';
+    for (const t of tabs()) {
+      const b = mk('button', 'tab' + (H.tab === t.id ? ' on' : '')); b.style.setProperty('--tc', t.color); b.setAttribute('aria-label', t.id);
+      b.innerHTML = t.id === 'friends' ? `<svg viewBox="92 70 216 216" style="overflow:hidden">${charArt('doll')}</svg>` : t.id === 'paint' ? `<svg viewBox="0 0 100 100">${HR(14, 12, 60, 26, 9, '#ff7eb6') + Ln('M74 25 H88 V50 H48 V60', OL, 6) + HR(41, 60, 14, 32, 6, WOOD) + F('M22 38 q2 14 6 0 Z M40 38 q4 24 9 0 Z', '#ff7eb6')}</svg>` : thumb(typeof t.icon === 'string' ? t.icon : t.icon[H.room]);
+      b.addEventListener('click', () => { if (H.tab === t.id) return; H.tab = t.id; sel = null; save(); sfx.tab(); renderDrawer(); });
+      tabsEl.append(b);
+    }
+    $('#rooms').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === H.room));
+  }
+  function renderDrawer() {
+    renderTabsH();
+    const t = HTABS.find(x => x.id === H.tab);
+    for (const el of [wardrobe, panel]) { el.style.setProperty('--tc', t.color); el.style.setProperty('--pc', sh(t.color, .82)); }
+    drawer.innerHTML = '';
+    if (t.id === 'paint') {
+      for (const [kind, set] of [['wall', HWALLS], ['floor', HFLOORS]]) for (const p in set) {
+        const b = mk('button', 'item scene' + (room()[kind] === p ? ' on' : '')); b.setAttribute('aria-label', p + ' ' + kind); b.dataset.k = kind; b.dataset.p = p;
+        const c = room()[kind + 'C'];
+        b.innerHTML = kind === 'wall' ? `<svg viewBox="${p === 'rainbow' ? '0 -30 1000 1000' : '0 0 190 190'}" preserveAspectRatio="xMidYMid slice"><rect x="-900" y="-900" width="2800" height="2800" fill="${c}"/>${set[p](cs(c), uid())}</svg>` : `<svg viewBox="0 430 180 180" preserveAspectRatio="xMidYMid slice"><rect x="0" y="400" width="400" height="300" fill="${c}"/>${set[p](cs(c), uid())}</svg>`;
+        b.addEventListener('click', () => { pushUndo(); room()[kind] = p; lastPaint = kind; paintRoom(); save(); renderDrawer(); sfx.whoosh(); sparkRoom(500, kind === 'wall' ? 200 : 530, 14); });
+        drawer.append(b);
+      }
+    } else for (const id of t.id === 'friends' ? ['doll', 'luna', ...PETS] : list(t.id)) {
+      const b = mk('button', 'item'); b.dataset.h = id; b.setAttribute('aria-label', def(id).name); b.innerHTML = thumb(id);
+      b.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } tapDrawer(id, b); });
+      b.addEventListener('pointerdown', e => { suppressClick = false; pull = { id, x: e.clientX, y: e.clientY, pid: e.pointerId }; });
+      drawer.append(b);
+    }
+    marks(); renderSw();
+  }
+  function marks() { drawer.querySelectorAll('[data-h]').forEach(b => { const d = def(b.dataset.h); b.classList.toggle('on', d.max === 1 && items().some(i => i.id === b.dataset.h)); }); }
+  function renderSw() {
+    swEl.innerHTML = '';
+    let colors, cur, set;
+    if (H.tab === 'paint') { colors = lastPaint === 'wall' ? WALLC : FLOORC; cur = room()[lastPaint + 'C']; set = c => { room()[lastPaint + 'C'] = c; paintRoom(); renderDrawer(); }; }
+    else {
+      const it = sel && get(sel); if (!it || !def(it.id).c) return;
+      colors = PALETTE; cur = colr(it); set = c => { it.c = c; paintItems(); hop(it, 'h-pop'); renderSw(); };
+    }
+    for (const c of colors) {
+      const b = mk('button', 'sw' + (c.toLowerCase() === String(cur).toLowerCase() ? ' on' : '')); b.style.background = c; b.setAttribute('aria-label', 'color ' + c);
+      b.addEventListener('click', () => { pushUndo(); set(c); save(); sfx.swatch(); });
+      swEl.append(b);
+    }
+  }
+  function choose(it) { sel = it ? it.n : null; renderSw(); }
+
+  /* ---------- finding a good spot ---------- */
+  const box = (it, x = it.x, y = it.y) => { const d = def(it.id); return [x - d.w / 2, y - d.h, x + d.w / 2, y]; };
+  const over = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function tops(except) { // every flat top in the room, in room coordinates
+    const out = [];
+    for (const f of items()) { if (except && (f === except || f.p === except.n)) continue; const d = def(f.id); if (d.surf && !(d.seat && items().some(i => i.p === f.n && i.sit && d.seat.m === 'sit'))) for (const [a, b, y] of d.surf) out.push({ f, a: f.x + a, b: f.x + b, y: f.y + y }); }
+    return out;
+  }
+  function spot(id) {
+    const d = def(id), fake = { id }, others = items().filter(i => layer(i) === (d.kind === 'wall' ? 0 : d.kind === 'rug' ? 1 : 2) && !i.sit);
+    let best = null;
+    const test = (x, y, extra, p) => { const b = box(fake, x, y); let s = extra + (d.kind === 'big' ? 0 : Math.random() * 120); for (const o of others) if (o.n !== p) s += over(b, box(o)); if (d.kind === 'wall') for (const o of items()) if (def(o.id).kind === 'big') s += over(b, box(o)) * .9; if (!best || s < best.s) best = { s, x, y, p }; };
+    if (loose(d)) {
+      for (const t of tops()) for (let x = t.a + Math.min(d.w / 2, (t.b - t.a) / 2); x <= t.b - Math.min(d.w / 2, (t.b - t.a) / 2) + 1; x += 14) test(x, t.y, (t.b - t.a < d.w ? 900 : 0) + (d.kind === 'pet' ? 4000 : 0) + (def(t.f.id).kind === 'wall' && d.kind === 'food' ? 500 : 0) + (t.f.y + 0 - t.y > 220 ? 700 : 0), t.f.n);
+      for (let x = 90; x <= 910; x += 40) test(x, 620, 300);
+    } else if (d.kind === 'wall') { for (let x = d.w / 2 + 20; x <= RW - d.w / 2 - 20; x += 25) for (const y of d.top ? [128] : [Math.max(d.h + 30, 190), 290]) test(x, y, y === 290 ? 60 : 0); }
+    else if (d.kind === 'char') for (let x = 120; x <= 880; x += 40) test(x, 616, Math.abs(x - 500) * .5);
+    else { for (let x = d.w / 2 + 10; x <= RW - d.w / 2 - 10; x += 20) { test(x, 474, 0); test(x, 610, d.kind === 'rug' ? Math.abs(x - 500) - 900 : 1500 + (d.h > 200 ? 9000 : 0)); } }
+    return best;
+  }
+
+  /* ---------- putting in / taking out ---------- */
+  function add(id, x, y, p) { const it = I(id, x, y, p ? { p } : null); items().push(it); return it; }
+  function full(id) { const d = def(id), same = items().filter(i => i.id === id).length; return same >= (d.max || (d.kind === 'big' || d.kind === 'rug' ? 2 : 5)) || items().length >= 60; }
+  function tapDrawer(id, b) {
+    const now = performance.now(); if (lastTap.id === 'h' + id && now - lastTap.t < 380) return; lastTap = { id: 'h' + id, t: now };
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    const d = def(id), there = items().filter(i => i.id === id);
+    if (d.max === 1 && there.length) { pushUndo(); remove(there[0]); sfx.off(); save(); return; }
+    if (full(id)) { b.classList.remove('pop'); b.classList.add('wiggle'); setTimeout(() => b.classList.remove('wiggle'), 420); there.forEach(i => hop(i, 'h-pop')); tone(300, .12, { to: 220, vol: .1 }); return; }
+    pushUndo();
+    const s = spot(id), it = add(id, s.x, s.y, s.p);
+    paintItems(); choose(it); marks(); save(); fall(it, 60);
+    if (d.kind === 'pet') petSound(id); else sfx.pop();
+    say(d.name + '!', true); sparkRoom(it.x, it.y - d.h / 2, 8);
+  }
+  function remove(it) {
+    const k = kids(it); room().items = items().filter(i => i !== it);
+    k.forEach(c => { if (c.sit) { c.sit = 0; c.y = Math.min(632, it.y + 14); } delete c.p; settle(c); });
+    if (sel === it.n) choose(null);
+    busy.delete(it.n); paintItems(); marks();
+  }
+  function clearRoom(btn) {
+    btn.classList.remove('wiggle'); void btn.offsetWidth; btn.classList.add('wiggle');
+    if (!items().length) return;
+    pushUndo(); room().items = []; choose(null); paintItems(); marks(); save();
+    tone(500, .25, { to: 120, vol: .16 }); say('All cleaned up! Undo brings it back.', true);
+    for (let i = 0; i < 6; i++) setTimeout(() => sparkRoom(120 + i * 150, 300 + (i % 2) * 180, 7), i * 60);
+  }
+
+  /* ---------- landing after a drop ---------- */
+  const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+  function shift(it, x, y) { const dx = x - it.x, dy = y - it.y; it.x = x; it.y = y; kids(it).forEach(k => { if (!k.sit) shift(k, k.x + dx, k.y + dy); }); }
+  function inFront(it, y) { // never let a toy or doll vanish behind furniture
+    let yy = y; const d = def(it.id);
+    for (const f of items()) { const q = def(f.id); if (f === it || q.kind !== 'big') continue; if (it.x > f.x - q.w / 2 - d.w * .2 && it.x < f.x + q.w / 2 + d.w * .2 && yy <= f.y && f.y - q.h < yy) yy = Math.max(yy, f.y + 6); }
+    return Math.min(yy, 634);
+  }
+  function settle(it) { // returns how far it falls
+    const d = def(it.id), was = it.y; let x = clampN(it.x, Math.min(d.w / 2, 60), RW - Math.min(d.w / 2, 60)), y = it.y;
+    delete it.p; it.sit = 0;
+    if (d.kind === 'wall') { y = d.top ? clampN(y, 100, 260) : clampN(y, d.h + 8, FLOOR - 16); x = clampN(it.x, d.w / 2, RW - d.w / 2); }
+    else if (d.kind === 'rug') y = clampN(y, 500, 636);
+    else if (d.kind === 'big') y = clampN(y, 452, 634);
+    else {
+      let best = null;
+      if (loose(d)) for (const t of tops(it)) { if (x < t.a - 8 || x > t.b + 8) continue; const gap = t.y - y; if (gap > -44 && (!best || gap < best.gap) && (gap < 44 || y < FLOOR)) best = { gap, t }; }
+      if (best) { it.p = best.t.f.n; x = clampN(x, best.t.a + 8, best.t.b - 8); y = best.t.y; }
+      else y = inFront(Object.assign({}, it, { x }), clampN(y, d.kind === 'char' ? 480 : 456, 632));
+    }
+    shift(it, x, y);
+    return y - was;
+  }
+  function node(it) { return svg.querySelector(`.hi[data-n="${it.n}"] > .hib`) || svg.querySelector(`[data-n="${it.n}"] .hib`); }
+  function fall(it, dist) {
+    const e = node(it); if (!e || !e.animate || Math.abs(dist) < 3) return;
+    const t = clampN(Math.sqrt(Math.abs(dist)) * 24, 120, 480);
+    e.animate([{ transform: `translateY(${-dist}px)`, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: 'translateY(0)', offset: .72 }, { transform: 'translateY(-9px)', offset: .86 }, { transform: 'translateY(0)' }], { duration: t * 1.4 });
+  }
+  function hop(it, cls) { const e = node(it); if (!e) return; e.classList.remove(cls); void e.getBBox(); e.classList.add(cls); setTimeout(() => e.classList.remove(cls), 700); }
+
+  /* ---------- touch: drag, drop, tap ---------- */
+  let pull = null;
+  function at(cx, cy) { const q = svg.createSVGPoint(); q.x = cx; q.y = cy; return q.matrixTransform(svg.getScreenCTM().inverse()); }
+  function toStage(x, y) { const q = svg.createSVGPoint(); q.x = x; q.y = y; const s = q.matrixTransform(svg.getScreenCTM()), r = stage.getBoundingClientRect(); return { x: s.x - r.left, y: s.y - r.top }; }
+  function sparkRoom(x, y, n = 10, shape) { const q = toStage(x, y); for (let i = 0; i < n; i++) sparkEl(q.x, q.y, shape || (Math.random() < .75 ? 'star' : 'heart'), pick(SPARK), 90); }
+  function lift(e) { // the finger has moved: pick the thing up
+    const it = drag.it, d = def(it.id), p = at(e.clientX, e.clientY);
+    if (drag.before) { undoStack.push(drag.before); if (undoStack.length > 40) undoStack.shift(); }
+    if (it.sit || drag.fresh) { it.x = p.x; it.y = p.y + (d.kind === 'char' ? 130 : d.h / 2); }
+    drag.home = { x: it.x, y: it.y, p: it.p }; delete it.p; it.sit = 0;
+    items().push(items().splice(items().indexOf(it), 1)[0]);
+    drag.live = true; drag.x0 = p.x; drag.y0 = p.y; drag.ix = it.x; drag.iy = it.y; busy.delete(it.n);
+    document.body.classList.add('hdrag'); choose(it); paintItems(); tone(520, .09, { to: 760, vol: .12 });
+  }
+  svg.addEventListener('pointerdown', e => {
+    if (MODE !== 'house' || document.body.classList.contains('show') || drag) return;
+    const g = e.target.closest('[data-n]'), it = g && get(+g.dataset.n);
+    if (!it) { if (H.tab !== 'paint') choose(null); return; }
+    drag = { it, pid: e.pointerId, cx: e.clientX, cy: e.clientY, before: JSON.stringify(state) };
+    try { svg.setPointerCapture(e.pointerId); } catch (err) { }
+  });
+  document.addEventListener('pointermove', e => {
+    if (pull && e.pointerId === pull.pid && !drag && MODE === 'house') { // pulling something up out of the drawer
+      const dx = e.clientX - pull.x, dy = e.clientY - pull.y;
+      if (matchMedia('(orientation: landscape)').matches && dy < -16 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+        const { id, pid } = pull; pull = null; suppressClick = true;
+        if (full(id)) return;
+        const before = JSON.stringify(state), q = at(e.clientX, e.clientY);
+        drag = { it: add(id, q.x, q.y), pid, before, fresh: true }; lift(e);
+        try { svg.setPointerCapture(pid); } catch (err) { }
+      }
+      return;
+    }
+    if (!drag || e.pointerId !== drag.pid) return;
+    if (!drag.live) { if (Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) < 13) return; lift(e); }
+    const p = at(e.clientX, e.clientY), it = drag.it;
+    shift(it, drag.ix + p.x - drag.x0, drag.iy + p.y - drag.y0);
+    drag.lx = e.clientX; drag.ly = e.clientY;
+    $('#rDrag').setAttribute('transform', `translate(${(p.x - drag.x0).toFixed(1)} ${(p.y - drag.y0).toFixed(1)})`);
+    bTrash.classList.toggle('hot', overTrash());
+  });
+  function overTrash() { const r = bTrash.getBoundingClientRect(); return drag.lx > r.left - 26 && drag.lx < r.right + 26 && drag.ly > r.top - 26 && drag.ly < r.bottom + 26; }
+  function putBack() { return overTrash() || drag.ly > wardrobe.getBoundingClientRect().top + 36; }
+  function finish(e, cancelled) {
+    pull = null; setTimeout(() => { suppressClick = false; }, 60);
+    if (!drag || (e && e.pointerId !== drag.pid)) return;
+    const { it, live } = drag, gone = live && !cancelled && drag.lx != null && putBack(), home = drag.home;
+    drag = null; $('#rDrag').setAttribute('transform', ''); document.body.classList.remove('hdrag'); bTrash.classList.remove('hot');
+    if (!live) { if (!cancelled) use(it); return; }
+    if (gone) { remove(it); save(); sfx.off(); say('Bye bye!', false); return; }
+    drop(it, home); save();
+  }
+  document.addEventListener('pointerup', e => finish(e), true);
+  document.addEventListener('pointercancel', e => finish(e, true), true);
+  addEventListener('blur', () => finish(null, true));
+
+  function face(c) { // where a doll's or pet's mouth is
+    if (c.sit) { const f = get(c.p), s = def(f.id).seat; return { x: f.x + s.x, y: f.y + s.y - ({ sit: 74, tuck: 34, bath: 32, stand: 158 })[s.m] }; }
+    return def(c.id).kind === 'char' ? { x: c.x, y: c.y - 158 } : { x: c.x, y: c.y - 44 };
+  }
+  function drop(it, home) {
+    const d = def(it.id), mid = { x: it.x, y: it.y - d.h / 2 };
+    if (d.kind === 'food' || d.care) {
+      const who = items().filter(i => ['char', 'pet'].includes(def(i.id).kind)).map(c => { const f = face(c); return { c, f, r: Math.hypot(f.x - mid.x, f.y - mid.y) }; }).sort((a, b) => a.r - b.r)[0];
+      if (who && who.r < (def(who.c.id).kind === 'char' ? 82 : 58)) return d.kind === 'food' ? eat(it, who) : care(it, who, d.care, home);
+    }
+    if (d.kind === 'char') { // sit, bathe, sleep
+      const s = items().filter(f => def(f.id).seat && f !== it && !items().some(i => i.p === f.n && i.sit)).map(f => { const q = def(f.id); return { f, q, r: Math.hypot(f.x + q.seat.x - it.x, (f.y + q.seat.y - 40 - mid.y) * .8) }; }).filter(o => Math.abs(o.f.x + o.q.seat.x - it.x) < Math.max(62, o.q.w * .42) && o.r < 125).sort((a, b) => a.r - b.r)[0];
+      if (s) {
+        it.p = s.f.n; it.sit = 1; it.x = s.f.x; it.y = s.f.y; paintItems(); hop(it, 'h-pop');
+        const m = s.q.seat.m, id = s.f.id;
+        if (m === 'tuck') { snd.lullaby(); say('Night night!', true); }
+        else if (m === 'bath') { snd.water(); say('Bath time! Splish splash!', true); smile(it, 1800); }
+        else if (id === 'shower') { snd.shower(); s.f.on = true; paintItems(); say('Scrub a dub dub!', true); smile(it, 1800); }
+        else if (id === 'rockinghorse') { use(s.f); say('Giddy up!', true); }
+        else { sfx.pop(); smile(it, 1200); if (id === 'toilet' || id === 'potty') say('Potty time!', true); }
+        const f = face(it); sparkRoom(f.x, f.y, 8); return;
+      }
+    }
+    const dist = settle(it); paintItems(); fall(it, dist); hopSound(d, dist);
+  }
+  function hopSound(d, dist) { setTimeout(() => d.kind === 'big' ? tone(170, .12, { to: 90, vol: .2 }) : tone(420, .09, { to: 260, vol: .14 }), clampN(Math.sqrt(Math.max(0, dist)) * 24, 30, 340)); }
+  function smile(c, ms) { happyN.add(c.n); paintItems(); setTimeout(() => { happyN.delete(c.n); if (MODE === 'house' && !(drag && drag.live)) paintItems(); }, ms); }
+  function eat(it, who) {
+    remove(it); smile(who.c, 1500); hop(who.c, 'h-chomp'); snd.munch();
+    for (let i = 0; i < 3; i++) setTimeout(() => sparkRoom(who.f.x, who.f.y, 4, 'heart'), i * 170);
+    setTimeout(() => say(pick(['Yummy!', 'Mmm, so good!', 'More please!', `Thank you, ${NAME}!`, 'Nom nom nom!']), true), 480);
+  }
+  function care(it, who, kind, home) {
+    Object.assign(it, { x: home.x, y: home.y }); if (home.p && get(home.p)) it.p = home.p; else settle(it);
+    paintItems(); smile(who.c, 1700); hop(who.c, 'h-chomp');
+    const q = toStage(who.f.x, who.f.y);
+    if (kind === 'teeth') { snd.brush(); setTimeout(() => { sparkRoom(who.f.x, who.f.y, 8); say('Sparkly teeth!', true); }, 500); }
+    else if (kind === 'wind') { snd.wind(); fxWind(q.x + 40, q.y - 30); fxWind(q.x + 40, q.y - 50); say('All dry!', true); }
+    else if (kind === 'brush') { snd.brush(); sparkRoom(who.f.x, who.f.y - 40, 9); say('So pretty!', true); }
+    else { snd.squish(); for (let i = 0; i < 14; i++) pt(q.x + rnd(-50, 50), q.y + rnd(-60, 30), svgp(bub(10, 10, 8)), rnd(-30, 30), rnd(-110, -40), 1.1, rnd(14, 30)); say('Squeaky clean!', true); }
+  }
+
+  /* ---------- sounds (all short, so nothing can get stuck on) ---------- */
+  const seq = (fs, gap, o) => fs.forEach((f, i) => tone(f, (o && o.d) || .16, Object.assign({ type: 'triangle', vol: .09, when: i * gap }, o)));
+  const snd = {
+    door() { tone(180, .16, { to: 320, vol: .13 }); noise('sizzle', .08); }, drawer() { noise('sizzle', .12); tone(240, .08, { vol: .1, when: .1 }); }, lid() { tone(700, .07, { to: 1000, vol: .1 }); tone(420, .08, { vol: .1, when: .09 }); },
+    knock() { tone(230, .06, { type: 'square', vol: .06 }); tone(200, .06, { type: 'square', vol: .06, when: .12 }); }, clink() { tone(2100, .1, { type: 'triangle', vol: .08 }); tone(2600, .14, { type: 'triangle', vol: .06, when: .08 }); }, click() { tone(1500, .03, { type: 'square', vol: .05 }); },
+    water() { noise('shower', 1.1); }, shower() { noise('shower', 1.5); }, swish() { noise('shower', 1.8); seq([300, 340, 300, 340], .4, { type: 'sine', vol: .06 }); }, wash() { noise('shower', 2); seq([140, 170, 140, 170, 140, 170], .33, { type: 'sine', vol: .12 }); }, wind() { noise('dryer', 1.1); },
+    oven() { noise('sizzle', .5); setTimeout(() => seq([1568, 1568, 2093], .13), 900); }, micro() { tone(220, 1, { vol: .06 }); setTimeout(() => seq([1760, 1760, 1760], .16), 1000); }, toast() { setTimeout(() => { tone(300, .14, { to: 1200, vol: .16 }); tone(1900, .16, { type: 'triangle', vol: .07, when: .1 }); }, 650); }, sizzle() { noise('sizzle', 1.2); tone(300, .2, { to: 800, vol: .1, when: .3 }); },
+    blend() { tone(150, 1.3, { type: 'sawtooth', to: 260, vol: .045 }); noise('dryer', 1.2); }, whistle() { noise('sizzle', .7); tone(900, .9, { to: 1900, vol: .07, when: .5 }); }, bubble() { [0, .15, .32, .45, .62, .8, 1].forEach(w => tone(rnd(260, 420), .09, { to: 700, vol: .1, when: w })); },
+    sweep() { noise('sizzle', .16); setTimeout(() => noise('sizzle', .16), 260); }, squish() { sfx2.squish(); }, pop() { sfx.pop(); }, crunch() { [0, .12, .26].forEach(w => setTimeout(() => noise('sizzle', .05), w * 1000)); }, munch() { [0, .16, .32, .48].forEach((w, i) => { tone(i % 2 ? 210 : 260, .08, { to: 140, type: 'square', vol: .06, when: w }); setTimeout(() => noise('sizzle', .05), w * 1000); }); },
+    boing() { tone(200, .3, { to: 620, vol: .16 }); tone(560, .2, { to: 260, vol: .1, when: .24 }); }, magic() { seq([784, 988, 1175, 1568, 1976], .07); }, squeak() { tone(900, .1, { to: 1500, vol: .11 }); tone(1500, .1, { to: 900, vol: .09, when: .12 }); }, ring() { for (let i = 0; i < 10; i++) tone(i % 2 ? 1760 : 1480, .07, { type: 'triangle', vol: .09, when: i * .09 }); },
+    beep() { tone(520, .13, { type: 'square', vol: .05 }); tone(520, .16, { type: 'square', vol: .05, when: .2 }); }, whee() { tone(500, .4, { to: 1400, vol: .1 }); }, coin() { tone(988, .08, { type: 'square', vol: .05 }); tone(1319, .25, { type: 'square', vol: .05, when: .08 }); }, tv() { tone(1200, .05, { vol: .08 }); seq([523, 659, 784, 659, 1047], .13, { when: 0 }); },
+    gallop() { for (let i = 0; i < 5; i++) { tone(300, .05, { type: 'square', vol: .06, when: i * .36 }); tone(240, .05, { type: 'square', vol: .06, when: i * .36 + .11 }); } }, lullaby() { [[659, 0], [784, .5], [659, 1], [784, 1.5], [659, 2], [784, 2.3], [1047, 2.6], [988, 3]].forEach(([f, w]) => tone(f, .5, { type: 'sine', vol: .1, when: w })); },
+    flush() { noise('shower', 1.5); tone(420, 1.4, { to: 90, vol: .12 }); }, brush() { [0, .14, .28, .42].forEach(w => setTimeout(() => noise('spray', .07), w * 1000)); }, plunge() { tone(180, .12, { to: 90, vol: .2 }); tone(140, .16, { to: 420, vol: .18, when: .22 }); }, quack() { tone(620, .13, { type: 'sawtooth', to: 380, vol: .06 }); tone(620, .16, { type: 'sawtooth', to: 340, vol: .06, when: .19 }); },
+    ding() { tone(1568, .3, { type: 'triangle', vol: .1 }); }, tick() { for (let i = 0; i < 6; i++) tone(i % 2 ? 1100 : 1500, .03, { type: 'square', vol: .04, when: i * .2 }); }, roll() { for (let i = 0; i < 9; i++) tone(300 + i * 30, .04, { vol: .08, when: i * .06 }); },
+  };
+
+  /* ---------- tapping a thing uses it ---------- */
+  function run(it, ms, then) { busy.set(it.n, 1); paintItems(); setTimeout(() => { busy.delete(it.n); if (then) then(); if (MODE === 'house' && !(drag && drag.live)) paintItems(); }, ms); }
+  function use(it) {
+    const d = def(it.id); choose(it); if (busy.has(it.n)) return;
+    if (d.act === 'char') {
+      if (it.sit && def(get(it.p).id).seat.m === 'tuck') { const f = get(it.p); it.sit = 0; delete it.p; it.x = clampN(f.x + def(f.id).w / 2 + 50, 60, 940); it.y = f.y + 10; settle(it); paintItems(); smile(it, 1200); hop(it, 'jump'); sfx.giggle(); say('Good morning!', true); save(); return; }
+      smile(it, 1300); hop(it, it.sit ? 'h-pop' : 'jump'); sfx.giggle(); const f = face(it); sparkRoom(f.x, f.y, 6, 'heart'); say(pick(['Hee hee!', `Hi ${NAME}!`, 'I love this house!', 'Can I have a snack?', 'That tickles!'])); return;
+    }
+    if (d.act === 'pet') { petSound(it.id); hop(it, 'jump'); sparkRoom(it.x, it.y - 50, 5, 'heart'); return; }
+    if (d.kind === 'food') { hop(it, 'h-pop'); sfx.pop(); say(d.name + '!'); return; }
+    if (d.kind === 'rug') { hop(it, 'h-pop'); sfx.pop(); return; }
+    const s = snd[d.snd] || sfx.pop;
+    if (d.act === 'toggle') { it.on = it.on ? 0 : 1; paintItems(); hop(it, 'h-nudge'); (it.on || d.snd !== 'water' && d.snd !== 'shower' ? s : snd.click)(); if (it.id === 'ceiling' && it.on) say('Night night!'); save(); return; }
+    if (d.act === 'cycle') { it.i = ((it.i || 0) + 1) % d.n; paintItems(); hop(it, 'h-pop'); s(); save(); return; }
+    s();
+    if (d.act === 'pulse') return run(it, d.ms);
+    if (d.act === 'say') { hop(it, 'h-pop'); say(pick(d.lines), true); return; }
+    if (d.act === 'give') return run(it, 1250, () => give(it, d));
+    hop(it, d.cls || 'h-nudge');
+  }
+  function give(src, d) { // a snack or a toy hops out and lands beside it
+    if (!get(src.n) || MODE !== 'house') return;
+    const id = pick(d.gives), nd = def(id); if (items().filter(i => ['food', 'small'].includes(def(i.id).kind) && !i.p && i.gift).length >= 8 || items().length >= 60) { say('Eat your snacks first!', true); return; }
+    const up = d.kind === 'small' && src.p && get(src.p);
+    const it = add(id, 0, 0); it.gift = 1;
+    const dir = src.x > 800 ? -1 : src.x < 200 ? 1 : pick([-1, 1]);
+    it.x = up ? src.x + dir * (d.w / 2 + nd.w / 2 + 4) : src.x + dir * rnd(0, d.w * .4); it.y = up ? src.y : Math.min(630, src.y + rnd(26, 60));
+    settle(it); paintItems(); marks(); save();
+    const e = node(it), dx = src.x - it.x, dy = src.y - d.h * .5 - it.y;
+    if (e && e.animate) e.animate([{ transform: `translate(${dx}px,${dy}px) scale(.3)` }, { transform: `translate(${dx * .4}px,${Math.min(dy, 0) - 60}px) scale(1.1)`, offset: .5 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+    sfx.pop(); say(nd.name + '!', true);
+  }
+
+  /* ---------- dice: decorate the whole room ---------- */
+  function surpriseRoom(btn) {
+    pushUndo(); const r = room(), rk = H.room, take = (arr, n) => arr.slice().sort(() => Math.random() - .5).slice(0, n);
+    r.items = []; r.wall = pick(Object.keys(HWALLS)); r.wallC = pick(WALLC); r.floor = pick(Object.keys(HFLOORS)); r.floorC = pick(FLOORC);
+    const must = { kitchen: ['fridge', 'sink', 'stove', 'table'], bedroom: [pick(['bed', 'princessbed']), 'wardrobe', 'nightstand'], bathroom: ['tub', 'toilet', 'bathsink'] }[rk];
+    const put = id => { const s = spot(id); const it = add(id, s.x, s.y, s.p); if (def(id).c && Math.random() < .7 && !['food', 'pet'].includes(def(id).kind)) it.c = pick(PALETTE.slice(0, 12)); };
+    const kindOf = k => Object.keys(HOUSE).filter(i => HOUSE[i].in.includes(ROOMS[rk].k) && HOUSE[i].kind === k);
+    must.forEach(put); take(kindOf('big').filter(i => !must.includes(i) && !/bed$|stool/.test(i)), 2).forEach(put); take(kindOf('rug'), 1).forEach(put);
+    take(kindOf('wall'), 3).forEach(put); take(kindOf('small'), 4).forEach(put); if (rk === 'kitchen') take(kindOf('food'), 2).forEach(put);
+    put('doll'); put(pick(PETS));
+    choose(null); render(); save();
+    btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin'); sfx.dice(); say(pick(['Surprise!', `Ta-da! A new ${ROOMS[rk].name.toLowerCase()}!`]), true);
+    items().forEach((it, i) => fall(it, 40 + i * 5)); for (let i = 0; i < 5; i++) setTimeout(() => sparkRoom(120 + i * 190, 260 + (i % 2) * 200, 8), 150 + i * 80);
+  }
+
+  /* ---------- rooms ---------- */
+  function goRoom(r) {
+    if (H.room === r) return; H.room = r; busy.clear(); sel = null; undoStack.length = 0; save(); sfx.whoosh(); render();
+    svg.classList.remove('slide'); void svg.getBoundingClientRect(); svg.classList.add('slide'); say(ROOMS[r].name + '!', true); drawer.scrollLeft = drawer.scrollTop = 0;
+  }
+  function render() { ensure(); paintRoom(); paintItems(); renderDrawer(); }
+  function enter() { undoStack.length = 0; sel = null; $('#rooms').innerHTML = ''; ensure(); for (const r in ROOMS) { const b = mk('button', 'rb'); b.dataset.r = r; b.style.setProperty('--tc', ROOMS[r].color); b.setAttribute('aria-label', ROOMS[r].name); b.innerHTML = thumb(ROOMS[r].icon); b.addEventListener('click', () => goRoom(r)); $('#rooms').append(b); } render(); }
+  function leave() { finish(null, true); busy.clear(); undoStack.length = 0; }
+  setInterval(() => { if (MODE !== 'house' || (drag && drag.live)) return; svg.querySelectorAll('.hchar:not(.sleep):not(.happy)').forEach(e => { e.classList.add('blink'); setTimeout(() => e.classList.remove('blink'), 150); }); }, 3700);
+  function paintDoor() { // little live dollhouse for the landing button
+    ensure(); const now = H.room;
+    const mini = (r, x, y, w, h) => { H.room = r; const s = `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax slice">${roomSvg(H.rooms[r])}${order().map(i => drawIt(i) + kids(i).filter(k => !k.sit).map(drawIt0).join('')).join('')}</svg>`; return s; };
+    const s = `<rect x="22" y="112" width="276" height="218" fill="#fff" stroke="${OL}" stroke-width="4"/>` + mini('bedroom', 30, 120, 260, 98) + mini('kitchen', 30, 226, 148, 98) + mini('bathroom', 186, 226, 104, 98)
+      + HR(236, 30, 26, 70, 4, '#a66cff') + P('M4 116 L160 18 L316 116 Z', '#ff7eb6') + Ln('M4 116 L160 18 L316 116', '#fff', 5) + P(heart(160, 82, 17), '#fff');
+    H.room = now; $('#houseWin').innerHTML = s;
+  }
+  return { enter, leave, render, clearRoom, surpriseRoom, paintDoor, use, drop, get items() { return items(); }, get H() { return H; }, toStage, at };
+})();
 
 </script>
 <script>
@@ -1687,8 +2406,10 @@ function setView(kind, instant) {
 /* ---------- modes ---------- */
 function setMode(m) {
   endShow(); hideHint(); endStroke();
+  if (MODE === 'house') House.leave();
   MODE = m; document.body.dataset.mode = m;
-  if (m === 'home') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; paintSalonWindow(); return; }
+  if (m === 'home') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; paintSalonWindow(); House.paintDoor(); return; }
+  if (m === 'house') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; renderDoll(); House.enter(); return; }
   if (m === 'dress') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; setView('dress'); renderAll(); return; }
   if (m === 'salon') { L.cape.innerHTML = SALON_CAPE; setView('salon'); renderAll(); }
 }
@@ -1754,6 +2475,7 @@ const landing = $('#landing');
     <path d="${star(614, 66, 20, 9)}" fill="#ff9ecf" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
   $('#goDress .lbl').innerHTML = `<svg viewBox="0 0 120 100">${ICONS.hanger.replace('#c9bcd9', '#fff')}</svg>Dress Up`;
   $('#goSalon .lbl').innerHTML = `<svg viewBox="-6 -6 112 112">${TI.dryer()}</svg>Salon`;
+  $('#goHouse .lbl').innerHTML = `<svg viewBox="0 0 48 48">${ICONS.home.replace(/<\/?svg[^>]*>/g, '')}</svg>House`;
   let sp = ''; for (let i = 0; i < 12; i++) sp += `<svg class="tw" style="left:${(4 + Math.random() * 92).toFixed(1)}%;top:${(20 + Math.random() * 70).toFixed(1)}%;animation-delay:${(-Math.random() * 3).toFixed(2)}s" viewBox="0 0 20 20"><path d="${star(10, 10, 9, 4)}" fill="${pick(['#fff', '#ffd84d', '#ff9ecf', '#c9b6ff'])}"/></svg>`;
   $('#lfx').innerHTML = sp;
 })();
@@ -1777,11 +2499,12 @@ $('#hero').addEventListener('click', () => {
 function choose(m, el) {
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
   ac(); sfx2.done();
-  say(m === 'dress' ? `Let's play dress up, ${NAME}!` : `Welcome to the salon, ${NAME}!`, true);
+  say(m === 'dress' ? `Let's play dress up, ${NAME}!` : m === 'house' ? `Welcome home, ${NAME}!` : `Welcome to the salon, ${NAME}!`, true);
   setTimeout(() => setMode(m), 320);
 }
 $('#goDress').addEventListener('click', e => choose('dress', e.currentTarget));
 $('#goSalon').addEventListener('click', e => choose('salon', e.currentTarget));
+$('#goHouse').addEventListener('click', e => choose('house', e.currentTarget));
 $('#sign').addEventListener('click', () => { ac(); sfx.swatch(); say(`${NAME}'s Boutique!`, true); const r = $('#sign').getBoundingClientRect(); for (let i = 0; i < 10; i++) { const s = mk('div', 'spark'); s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;position:fixed;z-index:40`; s.style.setProperty('--dx', rnd(-160, 160) + 'px'); s.style.setProperty('--dy', rnd(-40, 120) + 'px'); s.innerHTML = `<svg viewBox="0 0 28 28"><path d="${star(14, 14, 13, 5.5)}" fill="${pick(SPARK)}" stroke="#fff" stroke-width="2"/></svg>`; document.body.append(s); setTimeout(() => s.remove(), 1000); } });
 
 setMode('home');

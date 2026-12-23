@@ -1,7 +1,7 @@
 {
   "name": "Luna's Boutique",
   "short_name": "Luna's Boutique",
-  "description": "A chibi doll boutique: dress-up room and hair & makeup salon.",
+  "description": "A chibi doll boutique: dress-up room, hair & makeup salon, and a house to decorate.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

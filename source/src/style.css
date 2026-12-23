@@ -238,3 +238,75 @@ body:not([data-mode=home]) #landing { opacity: 0; pointer-events: none; transfor
   #sign { width: min(70vw, 500px); }
   #doors { height: clamp(160px, 26vh, 260px); }
 }
+
+/* ---------- house ---------- */
+#room, #rooms { display: none; }
+body[data-mode=house] #room { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; }
+body[data-mode=house] #doll { opacity: 0; pointer-events: none; }
+body[data-mode=house] #bg, body[data-mode=house] #logo { display: none; }
+body[data-mode=house] #stage { touch-action: none; }
+#rLight { pointer-events: none; } #rDrag { pointer-events: none; }
+#room .hi { cursor: grab; }
+.hib, .hib * { transform-box: view-box; }
+.hib { transform-origin: 0 0; }
+.sleep .eo { display: none; } .sleep .ec { display: inline; }
+#room.slide { animation: roomin .35s ease-out; }
+@keyframes roomin { from { transform: translateX(70px); opacity: .2; } to { transform: none; opacity: 1; } }
+body[data-mode=house] #rooms { display: flex; flex-direction: column; gap: 10px; position: absolute; z-index: 5; right: 16px; top: 172px; }
+.rb { width: 76px; height: 76px; border-radius: 24px; border: 4px solid #fff; background: var(--tc); padding: 6px; box-shadow: 0 5px 0 rgba(60, 30, 90, .18); transition: transform .15s; }
+.rb svg { width: 100%; height: 100%; overflow: visible; }
+.rb.on { box-shadow: 0 0 0 5px #a66cff, 0 6px 0 5px rgba(60, 30, 90, .18); transform: scale(1.04); }
+body.show #rooms { opacity: 0; pointer-events: none; }
+body.show .hchar { animation: dance 1s ease-in-out infinite; }
+body.show #rItems .hi:nth-child(3n) > .hib:not(.hchar) { animation: h-nudge .5s ease-in-out infinite alternate; }
+body.hdrag #bTrash { background: #ff5a5f; transform: scale(1.12); }
+body.hdrag #bTrash.hot { transform: scale(1.4) rotate(-8deg); }
+.h-pop { animation: h-pop .4s ease; } @keyframes h-pop { 0% { transform: scale(.86); } 55% { transform: scale(1.1); } 100% { transform: none; } }
+.h-nudge { animation: h-nudge .3s ease; } @keyframes h-nudge { 35% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
+.h-boing { animation: h-boing .6s ease; } @keyframes h-boing { 20% { transform: scale(1.1, .8); } 45% { transform: translateY(-20px) scale(.94, 1.08); } 70% { transform: scale(1.06, .92); } }
+.h-chomp { animation: h-chomp .2s ease 3; } @keyframes h-chomp { 50% { transform: scale(1.03, .96); } }
+.h-shake { animation: h-shake .12s linear infinite; } @keyframes h-shake { 25% { transform: translateX(-1.6px) rotate(-.6deg); } 75% { transform: translateX(1.6px) rotate(.6deg); } }
+.h-rock { animation: h-rock .72s ease-in-out infinite; } @keyframes h-rock { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+.h-sweep { animation: h-sweep .45s ease-in-out infinite; } @keyframes h-sweep { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateX(14px); } }
+.h-bounce { animation: h-bounce .5s cubic-bezier(.3, 0, .7, 1) infinite; } @keyframes h-bounce { 0%, 100% { transform: scale(1.08, .9); } 50% { transform: translateY(-80px); } }
+.h-drive { animation: h-drive 1.3s ease-in-out; } @keyframes h-drive { 30% { transform: translateX(60px); } 70% { transform: translateX(-50px); } }
+.h-toss { animation: h-nudge .4s ease infinite; }
+.h-flip { animation: h-flip .8s ease-in-out infinite; } @keyframes h-flip { 50% { transform: translateY(-54px); } }
+.h-spin { animation: spin 1s linear infinite; } .h-spin2 { animation: h-wob .3s ease-in-out infinite alternate; }
+.h-spinx, .h-hopx, .h-wob { animation: h-wob .45s ease-in-out infinite alternate; } @keyframes h-wob { from { transform: translateX(-3px); } to { transform: translateX(3px); } }
+.h-hopx { animation-name: h-hopx; } @keyframes h-hopx { from { transform: translate(-20px, 0); } to { transform: translate(26px, -8px); } }
+.h-steam { animation: h-steam 1.1s ease-in-out infinite alternate; } @keyframes h-steam { from { transform: translateY(4px); opacity: .5; } to { transform: translateY(-7px); opacity: 1; } }
+.h-pour path:last-child, .h-rain path { animation: h-flow .45s linear infinite; } @keyframes h-flow { to { stroke-dashoffset: -28; } } .h-pour path:last-child { animation-name: h-flow2; } @keyframes h-flow2 { to { stroke-dashoffset: -18; } }
+.h-tw { animation: h-tw .9s ease-in-out infinite alternate; } @keyframes h-tw { to { opacity: .45; } }
+.h-zz { animation: h-zz 1.8s ease-in-out infinite; } @keyframes h-zz { 0% { opacity: 0; transform: translateY(8px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+#goHouse { --dc: #4db6e8; animation-delay: -.8s; } #goHouse .win { background: linear-gradient(#bfe9ff, #e4f8dc); }
+#doors { gap: 2.6vw; padding-left: 3vw; padding-right: 3vw; } .door { flex-basis: min(29vw, 300px); }
+@media (max-width: 600px) { .lbl { font-size: 15.5px; } .lbl svg { display: none; } .door { flex-basis: 30vw; border-width: 4px; border-radius: 26px 26px 20px 20px; } }
+@media (orientation: landscape) {
+  body[data-mode=house]:not(.show) #app { grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) 236px; }
+  body[data-mode=house].show #app { grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) 0px; }
+  body[data-mode=house] #stage { margin-bottom: 12px; }
+  body[data-mode=house]:not(.show) #wardrobe { margin: 0 14px 14px; }
+  body[data-mode=house] #wardrobe { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 74px minmax(0, 1fr); background: var(--pc); }
+  body[data-mode=house] #panel { display: contents; }
+  body[data-mode=house] #tabs { flex-direction: row; gap: 10px; padding: 9px 14px; background: none; overflow: visible; }
+  body[data-mode=house] .tab { width: 58px; height: 58px; border-radius: 19px; padding: 5px; }
+  body[data-mode=house] #swatches { grid-column: 2; flex-wrap: nowrap; align-items: center; overflow-x: auto; scrollbar-width: none; padding: 6px 12px; gap: 9px; }
+  body[data-mode=house] .sw { flex: 0 0 auto; width: 40px; height: 40px; }
+  body[data-mode=house] #grid { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 6px 18px 18px; touch-action: pan-x; }
+  body[data-mode=house] #grid .item { flex: 0 0 auto; height: 100%; aspect-ratio: 1; border-radius: 24px; padding: 8px; touch-action: pan-x; }
+}
+@media (orientation: portrait) {
+  body[data-mode=house]:not(.show) #app { grid-template-rows: calc((100vw - 28px) * .64 + 122px) minmax(0, 1fr); }
+  body[data-mode=house] .btn { width: 68px; height: 68px; top: 14px; }
+  body[data-mode=house] #bUndo { left: 92px; top: 14px; } body[data-mode=house] #bDice { left: 168px; top: 14px; } body[data-mode=house] #bTrash { left: 244px; top: 14px; }
+  body[data-mode=house] #bSound { right: 92px; top: 14px; width: 68px; height: 68px; padding: 13px; }
+  body[data-mode=house] #rooms { flex-direction: row; top: 14px; right: auto; left: 328px; } .rb { width: 68px; height: 68px; border-radius: 22px; }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  body[data-mode=house]:not(.show) #app { grid-template-rows: calc((100vw - 20px) * .64 + 132px) minmax(0, 1fr); }
+  body[data-mode=house] .btn { width: 48px; height: 48px; padding: 8px; border-width: 4px; top: 10px; }
+  body[data-mode=house] #bHome { left: 10px; } body[data-mode=house] #bUndo { left: 64px; top: 10px; } body[data-mode=house] #bDice { left: 118px; top: 10px; } body[data-mode=house] #bTrash { left: 172px; top: 10px; }
+  body[data-mode=house] #bShow { right: 10px; } body[data-mode=house] #bSound { right: 64px; top: 10px; width: 48px; height: 48px; padding: 9px; }
+  body[data-mode=house] #rooms { top: 66px; left: 50%; transform: translateX(-50%); } .rb { width: 54px; height: 54px; border-radius: 18px; border-width: 3px; }
+}

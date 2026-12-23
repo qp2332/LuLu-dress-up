@@ -340,8 +340,10 @@ function setView(kind, instant) {
 /* ---------- modes ---------- */
 function setMode(m) {
   endShow(); hideHint(); endStroke();
+  if (MODE === 'house') House.leave();
   MODE = m; document.body.dataset.mode = m;
-  if (m === 'home') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; paintSalonWindow(); return; }
+  if (m === 'home') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; paintSalonWindow(); House.paintDoor(); return; }
+  if (m === 'house') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; renderDoll(); House.enter(); return; }
   if (m === 'dress') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; setView('dress'); renderAll(); return; }
   if (m === 'salon') { L.cape.innerHTML = SALON_CAPE; setView('salon'); renderAll(); }
 }
@@ -407,6 +409,7 @@ const landing = $('#landing');
     <path d="${star(614, 66, 20, 9)}" fill="#ff9ecf" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
   $('#goDress .lbl').innerHTML = `<svg viewBox="0 0 120 100">${ICONS.hanger.replace('#c9bcd9', '#fff')}</svg>Dress Up`;
   $('#goSalon .lbl').innerHTML = `<svg viewBox="-6 -6 112 112">${TI.dryer()}</svg>Salon`;
+  $('#goHouse .lbl').innerHTML = `<svg viewBox="0 0 48 48">${ICONS.home.replace(/<\/?svg[^>]*>/g, '')}</svg>House`;
   let sp = ''; for (let i = 0; i < 12; i++) sp += `<svg class="tw" style="left:${(4 + Math.random() * 92).toFixed(1)}%;top:${(20 + Math.random() * 70).toFixed(1)}%;animation-delay:${(-Math.random() * 3).toFixed(2)}s" viewBox="0 0 20 20"><path d="${star(10, 10, 9, 4)}" fill="${pick(['#fff', '#ffd84d', '#ff9ecf', '#c9b6ff'])}"/></svg>`;
   $('#lfx').innerHTML = sp;
 })();
@@ -430,11 +433,12 @@ $('#hero').addEventListener('click', () => {
 function choose(m, el) {
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
   ac(); sfx2.done();
-  say(m === 'dress' ? `Let's play dress up, ${NAME}!` : `Welcome to the salon, ${NAME}!`, true);
+  say(m === 'dress' ? `Let's play dress up, ${NAME}!` : m === 'house' ? `Welcome home, ${NAME}!` : `Welcome to the salon, ${NAME}!`, true);
   setTimeout(() => setMode(m), 320);
 }
 $('#goDress').addEventListener('click', e => choose('dress', e.currentTarget));
 $('#goSalon').addEventListener('click', e => choose('salon', e.currentTarget));
+$('#goHouse').addEventListener('click', e => choose('house', e.currentTarget));
 $('#sign').addEventListener('click', () => { ac(); sfx.swatch(); say(`${NAME}'s Boutique!`, true); const r = $('#sign').getBoundingClientRect(); for (let i = 0; i < 10; i++) { const s = mk('div', 'spark'); s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;position:fixed;z-index:40`; s.style.setProperty('--dx', rnd(-160, 160) + 'px'); s.style.setProperty('--dy', rnd(-40, 120) + 'px'); s.innerHTML = `<svg viewBox="0 0 28 28"><path d="${star(14, 14, 13, 5.5)}" fill="${pick(SPARK)}" stroke="#fff" stroke-width="2"/></svg>`; document.body.append(s); setTimeout(() => s.remove(), 1000); } });
 
 setMode('home');

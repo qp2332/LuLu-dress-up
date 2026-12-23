@@ -198,7 +198,7 @@ function renderSwatches() {
     swEl.append(b);
   }
 }
-function renderAll() { renderDoll(); if (MODE === 'salon' && typeof salonRender === 'function') salonRender(); else { renderTabs(); renderGrid(); } }
+function renderAll() { renderDoll(); if (MODE === 'house') House.render(); else if (MODE === 'salon' && typeof salonRender === 'function') salonRender(); else { renderTabs(); renderGrid(); } }
 
 /* ---------- interactions ---------- */
 let lastTap = { id: null, t: 0 };
@@ -439,10 +439,10 @@ logo.addEventListener('click', e => {
 /* ---------- buttons ---------- */
 const bUndo = $('#bUndo'), bDice = $('#bDice'), bShow = $('#bShow'), bSound = $('#bSound'), bTrash = $('#bTrash'), bHome = $('#bHome');
 bUndo.innerHTML = ICONS.undo; bDice.innerHTML = ICONS.dice; bShow.innerHTML = ICONS.star; bTrash.innerHTML = ICONS.trash; bHome.innerHTML = ICONS.home;
-bTrash.addEventListener('click', () => (MODE === 'salon' && typeof salonTrash === 'function') ? salonTrash(bTrash) : trashReset(bTrash));
+bTrash.addEventListener('click', () => MODE === 'house' ? House.clearRoom(bTrash) : MODE === 'salon' ? salonTrash(bTrash) : trashReset(bTrash));
 function paintSound() { bSound.innerHTML = state.sound ? ICONS.soundOn : ICONS.soundOff; bSound.style.background = state.sound ? '#8fd3ff' : '#c9c3d6'; }
 bUndo.addEventListener('click', () => undo(bUndo));
-bDice.addEventListener('click', () => surprise(bDice));
+bDice.addEventListener('click', () => MODE === 'house' ? House.surpriseRoom(bDice) : surprise(bDice));
 bShow.addEventListener('click', e => { e.stopPropagation(); showOff(); });
 bSound.addEventListener('click', () => { state.sound = !state.sound; if (!state.sound) { music.stop(); try { speechSynthesis.cancel(); } catch (e) { } } paintSound(); save(); tone(880, .1, { type: 'triangle', vol: .1 }); });
 
