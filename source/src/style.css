@@ -310,3 +310,26 @@ body.hdrag #bTrash.hot { transform: scale(1.4) rotate(-8deg); }
   body[data-mode=house] #bShow { right: 10px; } body[data-mode=house] #bSound { right: 64px; top: 10px; width: 48px; height: 48px; padding: 9px; }
   body[data-mode=house] #rooms { top: 66px; left: 50%; transform: translateX(-50%); } .rb { width: 54px; height: 54px; border-radius: 18px; border-width: 3px; }
 }
+
+/* ---------- playground ---------- */
+.arrow { display: none; background: #7bd66a; }
+body[data-mode=house][data-place=yard] #rooms { display: none; }
+body[data-mode=house][data-place=yard] #stage .arrow { display: grid; top: auto; bottom: 18px; }
+#stage #goL { left: 16px; } #stage #goR { right: 16px; }
+.arrow.end { opacity: .3; }
+.h-float { animation: h-float 3.4s ease-in-out infinite; } @keyframes h-float { 50% { transform: translateY(-11px) rotate(2.5deg); } }
+.h-drift { animation: h-drift 6s ease-in-out infinite alternate; } @keyframes h-drift { from { transform: translateX(-16px); } to { transform: translateX(22px); } }
+.h-loop { animation: h-loop 1.1s ease-in-out; } @keyframes h-loop { 25% { transform: translate(44px, -34px) rotate(12deg); } 50% { transform: translate(0, -68px); } 75% { transform: translate(-44px, -34px) rotate(-12deg); } }
+.h-leap { animation: h-leap .6s ease; } @keyframes h-leap { 20% { transform: scale(1.1, .8); } 55% { transform: translateY(-52px) scale(.95, 1.08); } 85% { transform: scale(1.06, .9); } }
+.h-rollx { animation: h-rollx 1.6s ease-in-out; } @keyframes h-rollx { 35% { transform: translateX(120px); } 70% { transform: translateX(-60px); } }
+.h-snow { animation: h-snow 9s linear infinite alternate; } @keyframes h-snow { from { transform: translate(-20px, -60px); } to { transform: translate(20px, 60px); } }
+
+/* ---------- neighborhood map ---------- */
+#map { position: fixed; inset: 0; z-index: 25; background: #a4e08f; overflow: hidden; display: none; touch-action: none; }
+body[data-mode=map] #map { display: block; }
+#mapSvg { width: 100%; height: 100%; overflow: visible; cursor: pointer; transition: transform .38s ease-in, opacity .38s ease-in; }
+#map.zoom #mapSvg { transform: scale(2.4); opacity: 0; }
+#map .mi { transform-box: view-box; transform-origin: 0 0; } #map .mt * { transform-box: view-box; }
+#mHome { top: calc(16px + env(safe-area-inset-top)); left: calc(16px + env(safe-area-inset-left)); background: #a66cff; }
+#mSound { top: calc(16px + env(safe-area-inset-top)); right: calc(16px + env(safe-area-inset-right)); }
+#map .spark, #map .pt { position: fixed; z-index: 6; }

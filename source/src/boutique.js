@@ -338,16 +338,19 @@ function setView(kind, instant) {
 }
 
 /* ---------- modes ---------- */
-function setMode(m) {
+function setMode(m, place) {
   endShow(); hideHint(); endStroke();
+  const from = MODE === 'house' ? (document.body.dataset.place === 'yard' ? 'playground' : 'house') : null;
   if (MODE === 'house') House.leave();
   MODE = m; document.body.dataset.mode = m;
   if (m === 'home') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; paintSalonWindow(); House.paintDoor(); return; }
-  if (m === 'house') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; renderDoll(); House.enter(); return; }
+  if (m === 'house') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; renderDoll(); House.enter(place); bHome.innerHTML = ICONS.map; return; }
+  if (m === 'map') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; renderDoll(); Neighborhood.enter(from || 'shop'); return; }
+  bHome.innerHTML = ICONS.home;
   if (m === 'dress') { bubbles = []; L.salon.innerHTML = ''; L.cape.innerHTML = ''; setView('dress'); renderAll(); return; }
   if (m === 'salon') { L.cape.innerHTML = SALON_CAPE; setView('salon'); renderAll(); }
 }
-bHome.addEventListener('click', () => { tone(660, .12, { to: 880, type: 'triangle', vol: .1 }); setMode('home'); });
+bHome.addEventListener('click', () => { tone(660, .12, { to: 880, type: 'triangle', vol: .1 }); setMode(MODE === 'house' ? 'map' : 'home'); });
 
 /* ---------- Luna's own chibi (drawn from her photo: pigtails, red bow headband, pink flower jacket, jeans, pink clogs, hands on cheeks) ---------- */
 function lunaChibi() {
@@ -433,12 +436,11 @@ $('#hero').addEventListener('click', () => {
 function choose(m, el) {
   el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
   ac(); sfx2.done();
-  say(m === 'dress' ? `Let's play dress up, ${NAME}!` : m === 'house' ? `Welcome home, ${NAME}!` : `Welcome to the salon, ${NAME}!`, true);
+  say(m === 'dress' ? `Let's play dress up, ${NAME}!` : m === 'map' ? `Where should we go, ${NAME}?` : `Welcome to the salon, ${NAME}!`, true);
   setTimeout(() => setMode(m), 320);
 }
 $('#goDress').addEventListener('click', e => choose('dress', e.currentTarget));
 $('#goSalon').addEventListener('click', e => choose('salon', e.currentTarget));
-$('#goHouse').addEventListener('click', e => choose('house', e.currentTarget));
+$('#goHouse').addEventListener('click', e => choose('map', e.currentTarget));
 $('#sign').addEventListener('click', () => { ac(); sfx.swatch(); say(`${NAME}'s Boutique!`, true); const r = $('#sign').getBoundingClientRect(); for (let i = 0; i < 10; i++) { const s = mk('div', 'spark'); s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;position:fixed;z-index:40`; s.style.setProperty('--dx', rnd(-160, 160) + 'px'); s.style.setProperty('--dy', rnd(-40, 120) + 'px'); s.innerHTML = `<svg viewBox="0 0 28 28"><path d="${star(14, 14, 13, 5.5)}" fill="${pick(SPARK)}" stroke="#fff" stroke-width="2"/></svg>`; document.body.append(s); setTimeout(() => s.remove(), 1000); } });
 
-setMode('home');

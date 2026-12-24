@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Luna's Boutique">
 <meta name="theme-color" content="#ffe3f1">
 <title>Luna's Boutique</title>
-<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room, a hair and makeup salon, and a dollhouse to decorate. In the house, kids furnish a kitchen, bedroom and bathroom with about a hundred items that open, light up and make sounds. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
+<meta name="claude:search" content="A chibi doll boutique game for young children, made for a tablet, with a dress-up room, a hair and makeup salon, a dollhouse to decorate, and a playground with rides, joined by a tap-to-walk map. In the house, kids furnish a kitchen, bedroom and bathroom with about a hundred items that open, light up and make sounds. Kids pick skin tone, eye color, hairstyles and hair colors, tops, skirts, dresses, jackets, shoes, hats, accessories, pets and backgrounds, and recolor items from big color dots. Pastel candy-style paper-doll look with a surprise-outfit dice, undo, and a dancing show-off mode with confetti.">
 <style>
 /*CSS*/
 </style>
@@ -35,6 +35,8 @@
     </svg>
     <svg id="room" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMax meet"><g id="rBg"></g><g id="rItems"></g><g id="rLight"></g><g id="rDrag"></g></svg>
     <div id="rooms"></div>
+    <button class="btn arrow" id="goL" aria-label="Look left"><svg viewBox="0 0 48 48"><path d="M30 9 L15 24 L30 39" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="btn arrow" id="goR" aria-label="Look right"><svg viewBox="0 0 48 48"><path d="M18 9 L33 24 L18 39" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button id="logo" aria-label="Luna"></button>
     <div id="hint"></div><div id="ghost"></div><div id="cursor"></div>
     <div id="fx"></div>
@@ -51,6 +53,7 @@
     <div id="panel"><div id="swatches"></div><div id="grid"></div></div>
   </div>
 </div>
+<div id="map"><svg id="mapSvg" preserveAspectRatio="xMidYMid meet"></svg><button class="btn" id="mHome" aria-label="Boutique"></button><button class="btn" id="mSound" aria-label="Sound on or off"></button></div>
 <div id="landing">
   <svg id="awning" viewBox="0 0 1000 110" preserveAspectRatio="none"></svg>
   <button id="sign" aria-label="Luna's Boutique"></button>
@@ -72,6 +75,9 @@
 /*HOUSEART*/
 </script>
 <script>
+/*YARDART*/
+</script>
+<script>
 /*APP*/
 </script>
 <script>
@@ -79,6 +85,10 @@
 </script>
 <script>
 /*BOUTIQUE*/
+</script>
+<script>
+/*MAP*/
+setMode('home');
 </script>
 </body>
 </html>

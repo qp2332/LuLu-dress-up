@@ -8,9 +8,11 @@ Salon: pick a tool, then touch or rub the doll — shampoo, rinse and blow-dry; 
 
 House: decorate a kitchen, a bedroom and a bathroom with 115 items. Tap to place, drag to move, tap again to use. Snacks can be fed to the dolls and pets, and dolls can sit, bathe and sleep.
 
+Map and Playground: the House button opens a neighborhood map; tap anywhere and the doll walks there. The playground has 12 rides (swings, slide, seesaw and more) that go higher or faster with each tap, plus skies, grounds and park items.
+
 - No ads, no links out, nothing loaded from other sites: every picture is drawn by code in `index.html`, and every sound is made in the browser.
 - Installable: open the site in Safari on the iPad, then Share → Add to Home Screen. It opens full screen and works offline after the first visit.
 - Outfits are saved on the device.
 
 ## Updating
-The site is the built files at the top of this repo. The editable source is in `source/` (`src/art.js`, `src/art2.js`, `src/house-art.js`, `src/app.js`, `src/house.js`, `src/boutique.js`, `src/style.css`). Run `python3 build.py` in `source/`, copy `dist-pwa/*` to the top of the repo, and bump `VERSION` in `sw.js` so installed copies refresh.
+The site is the built files at the top of this repo. The editable source is in `source/` (`src/art.js`, `src/art2.js`, `src/house-art.js`, `src/yard-art.js`, `src/app.js`, `src/house.js`, `src/boutique.js`, `src/map.js`, `src/style.css`). Run `python3 build.py` in `source/`, copy `dist-pwa/*` to the top of the repo, and bump `VERSION` in `sw.js` so installed copies refresh.
